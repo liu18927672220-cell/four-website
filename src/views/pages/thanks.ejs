@@ -1,0 +1,31 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="section status-page">
+  <div class="container narrow center">
+    <span class="status-icon status-icon--ok"><%- h.icon('check') %></span>
+    <h1>وصلنا طلبك، شكراً لثقتك!</h1>
+    <% if (staticMode) { %>
+    <div data-ref-box hidden>
+      <p class="lead">رقم طلبك:</p>
+      <p class="ref-code" dir="ltr" data-ref></p>
+      <p class="muted">احتفظ بهذا الرقم، ونتواصل وياك قريباً بالطريقة اللي اخترتها.</p>
+    </div>
+    <p class="lead" data-ref-fallback>نتواصل وياك قريباً بالطريقة اللي اخترتها.</p>
+    <% } else if (ref) { %>
+    <p class="lead">رقم طلبك:</p>
+    <p class="ref-code" dir="ltr"><%= ref %></p>
+    <p class="muted">احتفظ بهذا الرقم، ونتواصل وياك قريباً بالطريقة اللي اخترتها.</p>
+    <% } else { %>
+    <p class="lead">نتواصل وياك قريباً بالطريقة اللي اخترتها.</p>
+    <% } %>
+    <div class="hero-actions hero-actions--center">
+      <% if (settings.whatsapp) { %>
+      <a class="btn btn--wa btn--lg" href="<%= h.waLink(settings.whatsapp, ref ? `مرحباً Four، أرسلت طلباً برقم ${ref}` : 'مرحباً Four، أرسلت طلباً من الموقع') %>" target="_blank" rel="noopener noreferrer"><%- h.icon('whatsapp') %>مستعجل؟ راسلنا واتساب</a>
+      <% } %>
+      <a class="btn btn--ghost btn--lg" href="/">ارجع للرئيسية</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

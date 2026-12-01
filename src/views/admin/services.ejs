@@ -1,0 +1,40 @@
+<%- include('_top', { title: 'الخدمات' }) %>
+<div class="a-head">
+  <h1>الخدمات</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/services/new"><%- h.icon('plus') %>إضافة خدمة</a>
+</div>
+<p class="a-muted a-intro">كل خدمة إلها صفحة خاصة بالموقع، وتظهر بصفحة قسمها وبنموذج «اطلب عرض سعر». الخدمة المخفية ما تظهر للزوار.</p>
+
+<% for (const g of groups) { %>
+<section class="card">
+  <div class="a-card-head">
+    <h2><%= g.title %> <small class="a-muted">(<%= g.items.length %>)</small></h2>
+    <a href="<%= base %>/services/new?branch=<%= g.branch %>"><%- h.icon('plus') %> خدمة جديدة</a>
+  </div>
+  <% if (g.items.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th></th><th>الخدمة</th><th>يبدأ من</th><th>الحالة</th><th>الترتيب</th><th></th></tr></thead>
+      <tbody>
+        <% for (const s of g.items) { %>
+        <tr>
+          <td class="a-icon-cell"><span class="a-icon-tile a-icon-tile--<%= s.branch %>"><%- h.icon(s.icon) %></span></td>
+          <td><a class="a-strong-link" href="<%= base %>/services/<%= s.id %>"><%= s.title %></a><br><small class="a-muted" dir="ltr">/services/<%= s.key %></small></td>
+          <td class="a-nowrap"><bdi><%= s.price_from || '—' %></bdi></td>
+          <td><span class="a-badge a-badge--<%= s.published ? 'won' : 'lost' %>"><%= s.published ? 'منشورة' : 'مخفية' %></span></td>
+          <td><%= s.sort %></td>
+          <td class="a-nowrap">
+            <a class="a-btn a-btn--sm" href="<%= base %>/services/<%= s.id %>"><%- h.icon('edit') %>تعديل</a>
+            <% if (s.published) { %><a class="a-btn a-btn--sm" href="/services/<%= encodeURIComponent(s.key) %>" target="_blank" rel="noopener"><%- h.icon('eye') %>عرض</a><% } %>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما كو خدمات بهذا القسم بعد.</p>
+  <% } %>
+</section>
+<% } %>
+<%- include('_bottom') %>

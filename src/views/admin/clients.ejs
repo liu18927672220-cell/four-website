@@ -1,0 +1,21 @@
+<%- include('_top', { title: 'شعارات العملاء' }) %>
+<div class="a-head">
+  <h1>شعارات العملاء</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/clients/new"><%- h.icon('plus') %>إضافة عميل</a>
+</div>
+<p class="a-muted a-intro">تظهر بشريط «وثقوا بنا» بالصفحة الرئيسية. الأفضل شعار PNG بخلفية شفافة.</p>
+<section class="card">
+  <% if (items.length) { %>
+  <div class="a-logo-grid">
+    <% for (const c of items) { %>
+    <a class="a-logo-card" href="<%= base %>/clients/<%= c.id %>">
+      <% if (c.logo) { %><img src="/uploads/<%= c.logo %>" alt="" loading="lazy"><% } else { %><span class="a-muted"><%= c.name %></span><% } %>
+      <strong><%= c.name %></strong>
+    </a>
+    <% } %>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما كو عملاء مضافين. الشريط يبقى مخفي بالموقع لحد ما تضيفون أول عميل.</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

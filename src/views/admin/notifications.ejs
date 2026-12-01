@@ -1,0 +1,85 @@
+<%- include('_top', { title: 'الإشعارات' }) %>
+<%
+  const e = (k) => errors[k];
+  const val = (k) => (values[k] ?? '');
+  const cls = (k) => (e(k) ? ' a-err' : '');
+  const hasSecret = (k) => Boolean(values[k]);
+  const field = (k) => schema.find((f) => f.key === k);
+%>
+<div class="a-head">
+  <h1>إشعارات الطلبات</h1>
+</div>
+<p class="a-muted a-intro">كل طلب جديد يوصلكم فوراً على تيليگرام أو الإيميل، ويا رابط الطلب بلوحة التحكم.</p>
+
+<div class="a-channel-status">
+  <span class="a-badge a-badge--<%= channels.telegram ? 'won' : 'lost' %>"><%- h.icon(channels.telegram ? 'check' : 'x') %> تيليگرام <%= channels.telegram ? 'مفعّل' : 'غير مفعّل' %></span>
+  <span class="a-badge a-badge--<%= channels.email ? 'won' : 'lost' %>"><%- h.icon(channels.email ? 'check' : 'x') %> الإيميل <%= channels.email ? 'مفعّل' : 'غير مفعّل' %></span>
+</div>
+
+<% if (Object.keys(errors).length) { %><div class="a-flash a-flash--error" role="alert">راجع الحقول المؤشرة.</div><% } %>
+
+<section class="card">
+  <h2>تيليگرام <small class="a-muted">(الأسهل والأسرع)</small></h2>
+  <ol class="a-steps">
+    <li>افتح تيليگرام وابحث عن <strong dir="ltr">@BotFather</strong>، أرسل له <code dir="ltr">/newbot</code> وكمّل الخطوات، وانسخ التوكن اللي يعطيك.</li>
+    <li>الصق التوكن هنا، وافتح البوت الجديد واضغط <strong>Start</strong>. (للمجموعة: أضف البوت للمجموعة وأرسل أي رسالة.)</li>
+    <li>اضغط «ربط تيليگرام»، وبعدها «إرسال رسالة تجربة».</li>
+  </ol>
+  <form class="a-form" method="post" action="<%= base %>/notifications/telegram">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="a-field<%= cls('telegram_token') %>">
+      <label for="tg-token"><%= field('telegram_token').label %></label>
+      <input id="tg-token" name="telegram_token" type="password" dir="ltr" autocomplete="off" maxlength="120" placeholder="<%= hasSecret('telegram_token') ? 'محفوظ — اتركه فارغ حتى يبقى' : '123456789:ABCdef…' %>">
+      <% if (e('telegram_token')) { %><p class="a-error"><%= e('telegram_token') %></p><% } %>
+    </div>
+    <% if (val('telegram_chat_id')) { %><p class="a-hint">مربوط بالمحادثة رقم <span dir="ltr"><%= val('telegram_chat_id') %></span>. تگدر تربطه بمحادثة ثانية بنفس الزر.</p><% } %>
+    <div class="a-actions">
+      <button class="a-btn a-btn--primary" type="submit"><%- h.icon('send') %>ربط تيليگرام</button>
+    </div>
+  </form>
+</section>
+
+<form class="a-form" method="post" action="<%= base %>/notifications">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <input type="hidden" name="telegram_chat_id" value="<%= val('telegram_chat_id') %>">
+  <section class="card">
+    <h2>الإيميل <small class="a-muted">(اختياري)</small></h2>
+    <p class="a-hint">مع Gmail: فعّل التحقق بخطوتين، وسوّي «كلمة مرور للتطبيقات» من إعدادات حساب Google، واستخدمها هنا.</p>
+    <div class="a-grid-2">
+      <% for (const k of ['notify_email', 'smtp_user', 'smtp_host', 'smtp_port']) { const f = field(k); %>
+      <div class="a-field<%= cls(k) %>">
+        <label for="n-<%= k %>"><%= f.label %></label>
+        <input id="n-<%= k %>" name="<%= k %>" type="<%= f.type === 'email' ? 'email' : 'text' %>" dir="ltr" maxlength="120" value="<%= val(k) %>"<% if (k === 'smtp_port') { %> inputmode="numeric"<% } %>>
+        <% if (e(k)) { %><p class="a-error"><%= e(k) %></p><% } else if (f.hint) { %><p class="a-hint"><%= f.hint %></p><% } %>
+      </div>
+      <% } %>
+      <div class="a-field<%= cls('smtp_pass') %>">
+        <label for="n-smtp_pass"><%= field('smtp_pass').label %></label>
+        <input id="n-smtp_pass" name="smtp_pass" type="password" dir="ltr" autocomplete="new-password" maxlength="120" placeholder="<%= hasSecret('smtp_pass') ? 'محفوظة — اتركها فارغة حتى تبقى' : '' %>">
+        <% if (e('smtp_pass')) { %><p class="a-error"><%= e('smtp_pass') %></p><% } else { %><p class="a-hint"><%= field('smtp_pass').hint %></p><% } %>
+      </div>
+    </div>
+    <div class="a-actions">
+      <button class="a-btn a-btn--primary" type="submit">حفظ إعدادات الإيميل</button>
+    </div>
+  </section>
+</form>
+
+<section class="card">
+  <h2>تجربة</h2>
+  <p class="a-muted">نرسل رسالة تجربة لكل طريقة مفعّلة، حتى تتأكد إن الطلبات راح توصلكم.</p>
+  <form method="post" action="<%= base %>/notifications/test">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button class="a-btn" type="submit"><%- h.icon('bell') %>إرسال رسالة تجربة</button>
+  </form>
+  <% if (hasSecret('telegram_token') || hasSecret('smtp_pass')) { %>
+  <form method="post" action="<%= base %>/notifications" class="a-danger-zone" data-confirm="متأكد تريد توقف كل الإشعارات؟">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <input type="hidden" name="telegram_token__clear" value="on">
+    <input type="hidden" name="smtp_pass__clear" value="on">
+    <input type="hidden" name="telegram_chat_id" value="">
+    <button class="a-btn a-btn--danger" type="submit"><%- h.icon('trash') %>إيقاف الإشعارات ومسح الإعدادات</button>
+  </form>
+  <% } %>
+</section>
+<%- include('_bottom') %>

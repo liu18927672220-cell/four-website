@@ -1,0 +1,102 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero hero--page hero--studio">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="wordmark wordmark--lg wordmark--studio" dir="ltr">four<span>studio</span></p>
+      <h1>خلّي محتواك يحچي عنك</h1>
+      <p class="lead">تصوير، فيديو، مونتاج، وترويج… محتوى يوقف السكرول ويحوّل المتابع إلى زبون.</p>
+      <div class="hero-actions">
+        <a class="btn btn--coral btn--lg" href="/contact?service=studio-reels#request">احجز جلسة تصوير</a>
+        <a class="btn btn--ghost btn--lg" href="#services">الخدمات بالتفصيل</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-phone">
+        <div class="mock-screen">
+          <span class="vf vf--tl"></span><span class="vf vf--tr"></span><span class="vf vf--bl"></span><span class="vf vf--br"></span>
+          <span class="rec" dir="ltr"><i></i>REC 00:15</span>
+          <span class="mock-play"><%- h.icon('play') %></span>
+          <span class="mock-caption"><b></b><em></em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="chip-nav chip-nav--studio" aria-label="خدمات Four Studio">
+  <div class="container">
+    <ul>
+      <% for (const s of services) { %><li><a href="#<%= s.key %>"><%= s.title %></a></li><% } %>
+    </ul>
+  </div>
+</nav>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow eyebrow--coral">خدمات Four Studio</p>
+      <h2>من الفكرة… لحد ما يوصل المحتوى للناس الصح</h2>
+      <p>اختر الخدمة لتعرف ما تشمله، أو اجمع أكثر من خدمة في خطة شهرية.</p>
+    </div>
+    <div class="service-grid">
+      <% for (const service of services) { %><%- include('../partials/service-block', { service, tone: 'studio' }) %><% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow eyebrow--coral">يوم التصوير</p>
+      <h2>كيف يمشي التصوير ويانا؟</h2>
+    </div>
+    <ol class="steps steps--3">
+      <% day.forEach((s, i) => { %>
+      <li class="step step--coral">
+        <span class="step-num" dir="ltr">0<%= i + 1 %></span>
+        <h3><%= s.title %></h3>
+        <p><%= s.text %></p>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <p class="eyebrow eyebrow--coral">عند التسليم</p>
+      <h2>ماذا تستلم؟</h2>
+      <p class="muted">محتوى جاهز للنشر مباشرة على كل منصّاتك.</p>
+    </div>
+    <ul class="check-list check-list--big check-list--coral">
+      <% for (const d of deliverables) { %><li><%- h.icon('check') %><span><%= d %></span></li><% } %>
+    </ul>
+  </div>
+</section>
+
+<% if (work.length) { %>
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div><p class="eyebrow eyebrow--coral">من أعمال Four Studio</p><h2>تصوير وفيديو وحملات</h2></div>
+      <a class="link-arrow" href="/work?category=studio">كل المشاريع <%- h.icon('arrow') %></a>
+    </div>
+    <div class="project-grid">
+      <% for (const project of work) { %><%- include('../partials/project-card', { project }) %><% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="section-head"><p class="eyebrow eyebrow--coral">أسئلة عن Four Studio</p><h2>أسئلة شائعة</h2></div>
+    <%- include('../partials/faq-list', { items: faq }) %>
+  </div>
+</section>
+
+<%- include('../partials/cta', { ctaTitle: 'محتواك يستاهل يبين أحسن', ctaText: 'احجز جلسة تصوير أو خطة محتوى شهرية، ونبدأ بفكرة واضحة.' }) %>
+<%- include('../partials/footer') %>

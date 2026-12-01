@@ -1,0 +1,8 @@
+<div class="faq-list">
+  <% for (const item of items) { %>
+  <details class="faq-item">
+    <summary><span><%= item.q %></span><%- h.icon('plus', 'faq-icon') %></summary>
+    <p><%= item.a %></p>
+  </details>
+  <% } %>
+</div>

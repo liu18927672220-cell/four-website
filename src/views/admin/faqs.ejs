@@ -1,0 +1,33 @@
+<%- include('_top', { title: 'الأسئلة الشائعة' }) %>
+<div class="a-head">
+  <h1>الأسئلة الشائعة</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/faqs/new"><%- h.icon('plus') %>إضافة سؤال</a>
+</div>
+<p class="a-muted a-intro">كل الأسئلة تظهر بصفحة «الأسئلة». وأسئلة كل قسم تظهر كمان بصفحته.</p>
+
+<% const pageName = { '/': 'الرئيسية', '/tech': 'Four Tech', '/studio': 'Four Studio', '/packages': 'الباقات', '/faq': 'الأسئلة' }; %>
+<% for (const g of groups) { %>
+<section class="card">
+  <div class="a-card-head">
+    <h2><%= g.title %> <small class="a-muted">(<%= g.items.length %>)</small></h2>
+    <a href="<%= base %>/faqs/new?grp=<%= g.key %>"><%- h.icon('plus') %> سؤال جديد</a>
+  </div>
+  <p class="a-hint">يظهر بـ: <%= g.pages.map((p) => pageName[p]).join('، ') %></p>
+  <% if (g.items.length) { %>
+  <ul class="a-faq-list">
+    <% for (const f of g.items) { %>
+    <li>
+      <a href="<%= base %>/faqs/<%= f.id %>"><%= f.question %></a>
+      <span class="a-faq-meta">
+        <% if (!f.published) { %><span class="a-badge a-badge--lost">مخفي</span><% } %>
+        <small class="a-muted">ترتيب <%= f.sort %></small>
+      </span>
+    </li>
+    <% } %>
+  </ul>
+  <% } else { %>
+  <p class="a-empty">ما كو أسئلة بهذا القسم.</p>
+  <% } %>
+</section>
+<% } %>
+<%- include('_bottom') %>

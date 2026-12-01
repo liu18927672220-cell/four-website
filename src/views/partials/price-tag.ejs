@@ -1,0 +1,13 @@
+<% const price = p.price; const offer = p.offer; %>
+<div class="price">
+  <% if (price) { %>
+  <% if (offer) { %><span class="offer-badge">عرض الافتتاح</span><% } %>
+  <p class="price-line">
+    <bdi class="price-now"><%= offer || price %></bdi>
+    <% if (offer) { %><del class="price-old"><bdi><%= price %></bdi></del><% } %>
+  </p>
+  <span class="price-period"><%= p.period %></span>
+  <% } else { %>
+  <p class="price-line"><span class="price-now">حسب احتياجك</span></p>
+  <% } %>
+</div>

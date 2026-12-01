@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<article>
+  <section class="page-hero page-hero--project">
+    <div class="container narrow">
+      <nav class="breadcrumb" aria-label="مسار الصفحة"><a href="/work">أعمالنا</a><span aria-hidden="true">/</span><span><%= project.title %></span></nav>
+      <span class="chip chip--<%= project.category %>"><%= project.category === 'tech' ? 'Four Tech' : 'Four Studio' %></span>
+      <h1><%= project.title %></h1>
+      <% if (project.client) { %><p class="project-client">العميل: <%= project.client %></p><% } %>
+      <p class="lead"><%= project.summary %></p>
+      <% if (project.link) { %>
+      <a class="btn btn--ghost" href="<%= project.link %>" target="_blank" rel="noopener noreferrer nofollow">زيارة المشروع <%- h.icon('external') %></a>
+      <% } %>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container narrow">
+      <% if (project.image) { %>
+      <figure class="project-figure">
+        <img src="/uploads/<%= project.image %>" alt="<%= project.title %>" decoding="async">
+      </figure>
+      <% } %>
+      <% const paras = h.paragraphs(project.body); %>
+      <% if (paras.length) { %>
+      <div class="prose">
+        <% for (const p of paras) { %><p><%= p %></p><% } %>
+      </div>
+      <% } %>
+    </div>
+  </section>
+</article>
+
+<% if (related.length) { %>
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head"><h2>مشاريع مشابهة</h2></div>
+    <div class="project-grid">
+      <% for (const p of related) { %><%- include('../partials/project-card', { project: p }) %><% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/cta', { ctaTitle: 'تريد مشروعاً مثل هذا؟', ctaText: 'أخبرنا عن فكرتك، ونرجعلك بعرض واضح.' }) %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,65 @@
+<%
+  const fullTitle = page.title ? `${page.title} | Four` : `Four — Four Tech و Four Studio | ${brand.tagline}`;
+  const desc = page.description || brand.description;
+  const canonical = siteUrl + (page.path || '/');
+  const ogImage = siteUrl + (page.ogImage || '/img/og-image.png');
+  const sameAs = [settings.instagram_tech, settings.instagram_studio, settings.tiktok, settings.facebook, settings.linkedin].filter(Boolean);
+  const org = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: 'Four',
+    alternateName: ['Four Tech', 'Four Studio'],
+    url: siteUrl + '/',
+    logo: siteUrl + '/img/icon-512.png',
+    image: siteUrl + '/img/og-image.png',
+    description: brand.description,
+    address: { '@type': 'PostalAddress', addressLocality: brand.city, addressCountry: brand.countryCode },
+    areaServed: { '@type': 'Country', name: 'Iraq' },
+  };
+  if (settings.phone || settings.whatsapp) org.telephone = settings.phone || settings.whatsapp;
+  if (settings.email) org.email = settings.email;
+  if (sameAs.length) org.sameAs = sameAs;
+%><!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= fullTitle %></title>
+<meta name="description" content="<%= desc %>">
+<% if (page.noindex) { %><meta name="robots" content="noindex, nofollow">
+<% } else { %><link rel="canonical" href="<%= canonical %>">
+<% } %>
+<meta name="theme-color" content="#06132A">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="<%= page.ogType || 'website' %>">
+<meta property="og:site_name" content="Four">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:title" content="<%= fullTitle %>">
+<meta property="og:description" content="<%= desc %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:image" content="<%= ogImage %>">
+<% if (!page.ogImage) { %><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<% } %>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= fullTitle %>">
+<meta name="twitter:description" content="<%= desc %>">
+<meta name="twitter:image" content="<%= ogImage %>">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/plex-arabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/plex-arabic-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="<%= asset('/css/site.css') %>">
+<script type="application/ld+json"><%- h.jsonLd(org) %></script>
+<% if (typeof extraJsonLd !== 'undefined' && extraJsonLd) { %><script type="application/ld+json"><%- h.jsonLd(extraJsonLd) %></script>
+<% } %>
+<script src="<%= asset('/js/site.js') %>" defer></script>
+<% if (typeof pageEvent !== 'undefined' && pageEvent) { %><meta name="four-event" content="<%= pageEvent %>">
+<% } %>
+<% if (settings.ga_id || settings.meta_pixel_id) { %><script src="<%= asset('/js/analytics.js') %>" data-ga="<%= settings.ga_id %>" data-pixel="<%= settings.meta_pixel_id %>" defer></script>
+<% } %>
+</head>
+<body>

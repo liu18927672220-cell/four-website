@@ -1,0 +1,50 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<article class="post">
+  <header class="page-hero page-hero--post">
+    <div class="container narrow">
+      <nav class="breadcrumb" aria-label="مسار الصفحة"><a href="/blog">المدونة</a><span aria-hidden="true">/</span><span><%= categoryLabel %></span></nav>
+      <h1><%= post.title %></h1>
+      <p class="post-meta post-meta--lg">
+        <time datetime="<%= post.published_at %>"><%= h.formatDay(post.published_at) %></time>
+        <span aria-hidden="true">·</span>
+        <span>قراءة <%= minutes %> <%= minutes > 2 && minutes < 11 ? 'دقائق' : 'دقيقة' %></span>
+      </p>
+      <% if (post.excerpt) { %><p class="lead"><%= post.excerpt %></p><% } %>
+    </div>
+  </header>
+
+  <div class="container narrow">
+    <% if (post.cover) { %>
+    <figure class="project-figure"><img src="/uploads/<%= post.cover %>" alt="<%= post.title %>" decoding="async"></figure>
+    <% } %>
+    <div class="prose post-content">
+      <%- html %>
+    </div>
+
+    <div class="share">
+      <p>شارك المقال:</p>
+      <ul>
+        <li><a href="<%= share.whatsapp %>" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على واتساب"><%- h.icon('whatsapp') %></a></li>
+        <li><a href="<%= share.facebook %>" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على فيسبوك"><%- h.icon('facebook') %></a></li>
+        <li><a href="<%= share.telegram %>" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على تيليگرام"><%- h.icon('send') %></a></li>
+        <li><a href="<%= share.x %>" target="_blank" rel="noopener noreferrer" aria-label="مشاركة على X"><%- h.icon('x') %></a></li>
+      </ul>
+    </div>
+  </div>
+</article>
+
+<% if (related.length) { %>
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head"><h2>مقالات أخرى</h2></div>
+    <div class="post-grid">
+      <% for (const p of related) { %><%- include('../partials/post-card', { post: p }) %><% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

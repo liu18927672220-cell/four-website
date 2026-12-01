@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b1f3a">
+<title><%= typeof title !== 'undefined' ? title + ' | ' : '' %>لوحة تحكم Four</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="<%= asset('/css/admin.css') %>">
+<script src="<%= asset('/js/admin.js') %>" defer></script>
+</head>
+<body class="admin">
+<% if (admin) { %>
+<%
+  const navGroups = [
+    ['', [['dashboard', '', 'chart', 'الرئيسية'], ['leads', '/leads', 'inbox', 'الطلبات']]],
+    ['محتوى الموقع', [
+      ['services', '/services', 'grid', 'الخدمات'],
+      ['packages', '/packages', 'box', 'الباقات'],
+      ['offers', '/offers', 'tag', 'العروض'],
+      ['projects', '/projects', 'image', 'معرض الأعمال'],
+      ['posts', '/posts', 'doc', 'المدونة'],
+      ['faqs', '/faqs', 'help', 'الأسئلة الشائعة'],
+      ['testimonials', '/testimonials', 'support', 'آراء العملاء'],
+      ['clients', '/clients', 'star', 'شعارات العملاء'],
+      ['team', '/team', 'users', 'الفريق'],
+    ]],
+    ['الإدارة', [
+      ['settings', '/settings', 'sliders', 'الإعدادات'],
+      ['notifications', '/notifications', 'bell', 'الإشعارات'],
+      ['backup', '/backup', 'database', 'النسخ الاحتياطي'],
+      ['admins', '/admins', 'lock', 'المستخدمون'],
+      ['account', '/account', 'user', 'حسابي'],
+    ]],
+  ];
+%>
+<header class="a-top">
+  <button class="a-menu-btn" type="button" aria-controls="a-side" aria-expanded="false" aria-label="فتح القائمة" data-admin-menu><%- h.icon('menu') %><% if (newLeads) { %><span class="a-dot-badge" aria-hidden="true"></span><% } %></button>
+  <a class="a-brand" href="<%= base %>"><%- h.mark('', 28) %><span>لوحة التحكم</span></a>
+  <a class="a-view-site" href="/" target="_blank" rel="noopener"><%- h.icon('external') %><span>عرض الموقع</span></a>
+</header>
+<div class="a-shell">
+  <nav class="a-side" id="a-side" aria-label="أقسام لوحة التحكم">
+    <% for (const [groupTitle, items] of navGroups) { %>
+    <% if (groupTitle) { %><p class="a-side-title"><%= groupTitle %></p><% } %>
+    <ul>
+      <% for (const [key, path, ic, label] of items) { %>
+      <li><a href="<%= base + path %>"<% if (section === key) { %> aria-current="page"<% } %>><%- h.icon(ic) %><span><%= label %></span><% if (key === 'leads' && newLeads) { %><span class="a-count" title="طلبات جديدة"><%= newLeads %></span><% } %></a></li>
+      <% } %>
+    </ul>
+    <% } %>
+    <form method="post" action="<%= base %>/logout" class="a-logout">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <p class="a-whoami"><%- h.icon('user') %><span dir="ltr"><%= admin.username %></span></p>
+      <button type="submit"><%- h.icon('logout') %>تسجيل الخروج</button>
+    </form>
+  </nav>
+  <div class="a-backdrop" data-admin-backdrop hidden></div>
+  <main class="a-main" id="main">
+    <% if (flash) { %><div class="a-flash a-flash--<%= flash.type === 'ok' ? 'ok' : 'error' %>" role="status"><%= flash.text %><% if (flash.link) { %> <a class="a-flash-link" href="<%= flash.link.href %>" target="_blank" rel="noopener"><%= flash.link.label %><%- h.icon('external') %></a><% } %></div><% } %>
+<% } else { %>
+<main class="a-auth" id="main">
+<% } %>

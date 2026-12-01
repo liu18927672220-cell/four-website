@@ -1,0 +1,25 @@
+<% const from = service.from; %>
+<article class="service-block service-block--<%= tone %>" id="<%= service.key %>">
+  <div class="service-head">
+    <span class="service-icon"><%- h.icon(service.icon) %></span>
+    <div>
+      <h3><a href="/services/<%= encodeURIComponent(service.key) %>"><%= service.title %></a></h3>
+      <p class="service-summary"><%= service.summary %></p>
+    </div>
+  </div>
+  <h4 class="list-title">يشمل</h4>
+  <ul class="check-list">
+    <% for (const item of service.includes) { %>
+    <li><%- h.icon('check') %><span><%= item %></span></li>
+    <% } %>
+  </ul>
+  <p class="ideal"><strong>مناسب لـ:</strong> <%= service.idealFor %></p>
+  <% if (service.note) { %><p class="note"><%= service.note %></p><% } %>
+  <div class="service-foot">
+    <% if (from) { %><p class="from-price"><small>يبدأ من</small> <strong><bdi><%= from %></bdi></strong></p><% } %>
+    <div class="service-actions">
+      <a class="btn btn--ghost btn--sm" href="/services/<%= encodeURIComponent(service.key) %>">التفاصيل</a>
+      <a class="btn btn--<%= tone === 'studio' ? 'coral' : 'primary' %> btn--sm" href="/contact?service=<%= encodeURIComponent(service.key) %>#request">اطلب الخدمة</a>
+    </div>
+  </div>
+</article>

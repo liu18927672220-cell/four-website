@@ -1,0 +1,43 @@
+<%- include('_top', { title: 'الإعدادات' }) %>
+<%
+  const groups = [];
+  for (const f of schema) {
+    let g = groups.find((x) => x.name === f.group);
+    if (!g) { g = { name: f.group, fields: [] }; groups.push(g); }
+    g.fields.push(f);
+  }
+  const inputType = (t) => (t === 'url' ? 'url' : t === 'email' ? 'email' : t === 'phone' ? 'tel' : 'text');
+  const isLtr = (t) => ['url', 'email', 'phone', 'gaid', 'pixel', 'path'].includes(t);
+%>
+<div class="a-head">
+  <h1>إعدادات الموقع</h1>
+</div>
+<p class="a-muted a-intro">أي حقل تتركه فارغ ما يظهر بالموقع. التغييرات تنطبق مباشرة.</p>
+
+<% if (Object.keys(errors).length) { %><div class="a-flash a-flash--error" role="alert">راجع الحقول المؤشرة.</div><% } %>
+
+<nav class="a-tabs" aria-label="أقسام الإعدادات">
+  <% groups.forEach((g, i) => { %><a href="#g-<%= i %>"><%= g.name %></a><% }) %>
+</nav>
+
+<form class="a-form" method="post" action="<%= base %>/settings">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <% groups.forEach((g, i) => { %>
+  <section class="card" id="g-<%= i %>">
+    <h2><%= g.name %></h2>
+    <div class="a-grid-2">
+      <% for (const f of g.fields) { %>
+      <div class="a-field<%= errors[f.key] ? ' a-err' : '' %>">
+        <label for="s-<%= f.key %>"><%= f.label %></label>
+        <input id="s-<%= f.key %>" name="<%= f.key %>" type="<%= inputType(f.type) %>"<% if (isLtr(f.type)) { %> dir="ltr"<% } %> maxlength="<%= f.type === 'url' ? 500 : 120 %>" value="<%= f.type === 'phone' && values[f.key] && !errors[f.key] ? h.prettyPhone(values[f.key]) : (values[f.key] || '') %>"<% if (f.type === 'url') { %> placeholder="https://"<% } %>>
+        <% if (errors[f.key]) { %><p class="a-error"><%= errors[f.key] %></p><% } else if (f.hint) { %><p class="a-hint"><%= f.hint %></p><% } %>
+      </div>
+      <% } %>
+    </div>
+  </section>
+  <% }) %>
+  <div class="a-sticky-save">
+    <button class="a-btn a-btn--primary" type="submit">حفظ الإعدادات</button>
+  </div>
+</form>
+<%- include('_bottom') %>

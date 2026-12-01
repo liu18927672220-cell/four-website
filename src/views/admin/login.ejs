@@ -1,0 +1,25 @@
+<%- include('_top', { title: 'تسجيل الدخول' }) %>
+<div class="a-login card">
+  <div class="a-login-head">
+    <%- h.mark('', 48) %>
+    <h1>لوحة تحكم Four</h1>
+    <p>سجّل دخولك لإدارة الطلبات والموقع.</p>
+  </div>
+  <% if (noAdmins) { %>
+  <div class="a-flash a-flash--error">ما موجود أي حساب مدير لحد الآن. أنشئ أول حساب من السيرفر بالأمر: <code dir="ltr">npm run create-admin</code></div>
+  <% } %>
+  <% if (error) { %><div class="a-flash a-flash--error" role="alert"><%= error %></div><% } %>
+  <form method="post" action="<%= base %>/login" class="a-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="a-field">
+      <label for="username">اسم المستخدم</label>
+      <input id="username" name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" maxlength="64" value="<%= username %>">
+    </div>
+    <div class="a-field">
+      <label for="password">كلمة المرور</label>
+      <input id="password" name="password" type="password" required autocomplete="current-password" dir="ltr" maxlength="200">
+    </div>
+    <button class="a-btn a-btn--primary a-btn--block" type="submit">دخول</button>
+  </form>
+</div>
+<%- include('_bottom') %>

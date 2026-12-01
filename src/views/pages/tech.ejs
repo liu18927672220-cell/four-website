@@ -1,0 +1,102 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero hero--page hero--tech">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="wordmark wordmark--lg" dir="ltr">four<span>tech</span></p>
+      <h1>نبني المنصّات التي يقوم عليها مشروعك</h1>
+      <p class="lead">مواقع ومتاجر وتطبيقات وأنظمة مصمّمة للسوق العراقي: سريعة، آمنة، وسهلة الإدارة بالعربي.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary btn--lg" href="/contact?service=tech-website#request">اطلب عرض سعر</a>
+        <a class="btn btn--ghost btn--lg" href="#services">الخدمات بالتفصيل</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="mock-browser">
+        <div class="mock-bar"><span></span><span></span><span></span><i>yourbrand.iq</i></div>
+        <div class="mock-body">
+          <div class="mock-nav"><b></b><em></em><em></em><em></em></div>
+          <div class="mock-hero"><b></b><em></em><em class="short"></em><strong></strong></div>
+          <div class="mock-cards"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="chip-nav" aria-label="خدمات Four Tech">
+  <div class="container">
+    <ul>
+      <% for (const s of services) { %><li><a href="#<%= s.key %>"><%= s.title %></a></li><% } %>
+    </ul>
+  </div>
+</nav>
+
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">خدمات Four Tech</p>
+      <h2>كل ما يحتاجه مشروعك تقنياً</h2>
+      <p>اختر الخدمة لتعرف ما تشمله بالتفصيل، أو اطلب استشارة ونقترح عليك الأنسب.</p>
+    </div>
+    <div class="service-grid">
+      <% for (const service of services) { %><%- include('../partials/service-block', { service, tone: 'tech' }) %><% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">معايير الجودة</p>
+      <h2>كل مشروع نسلّمه يلتزم بهذه المعايير</h2>
+    </div>
+    <div class="feature-grid feature-grid--4">
+      <% for (const f of standards) { %>
+      <div class="feature">
+        <span class="feature-icon"><%- h.icon(f.icon) %></span>
+        <h3><%= f.title %></h3>
+        <p><%= f.text %></p>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">عند التسليم</p>
+      <h2>ماذا تستلم في النهاية؟</h2>
+      <p class="muted">نسلّمك مشروعاً جاهزاً للعمل، وكل ما يخصّه يكون تحت سيطرتك.</p>
+    </div>
+    <ul class="check-list check-list--big">
+      <% for (const d of deliverables) { %><li><%- h.icon('check') %><span><%= d %></span></li><% } %>
+    </ul>
+  </div>
+</section>
+
+<% if (work.length) { %>
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div><p class="eyebrow">من أعمال Four Tech</p><h2>مشاريع تقنية</h2></div>
+      <a class="link-arrow" href="/work?category=tech">كل المشاريع <%- h.icon('arrow') %></a>
+    </div>
+    <div class="project-grid">
+      <% for (const project of work) { %><%- include('../partials/project-card', { project }) %><% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="section-head"><p class="eyebrow">أسئلة عن Four Tech</p><h2>أسئلة شائعة</h2></div>
+    <%- include('../partials/faq-list', { items: faq }) %>
+  </div>
+</section>
+
+<%- include('../partials/cta', { ctaTitle: 'عندك فكرة موقع أو تطبيق؟', ctaText: 'أخبرنا عنها، ونرسل لك عرض سعر واضح بالمدة والتكلفة.' }) %>
+<%- include('../partials/footer') %>

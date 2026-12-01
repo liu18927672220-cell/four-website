@@ -1,0 +1,85 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-hero">
+  <div class="container narrow center">
+    <p class="eyebrow">الباقات والأسعار</p>
+    <h1>أسعار واضحة… وباقات على قد مشروعك</h1>
+    <p class="lead">باقات متكاملة تجمع خدمات Four Tech و Four Studio، وأسعار منفردة لكل خدمة. وإذا احتجت شيئاً مختلفاً، نصمّم لك باقة على مقاسك.</p>
+  </div>
+</section>
+
+<% if (offers.length) { %>
+<section class="section section--tight" id="offers">
+  <div class="container">
+    <div class="offers-head">
+      <span class="offers-tag"><%- h.icon('bolt') %>عروض الافتتاح</span>
+      <h2>عروض لأول عملائنا</h2>
+    </div>
+    <div class="offer-grid">
+      <% for (const o of offers) { %>
+      <article class="offer">
+        <span class="offer-icon"><%- h.icon(o.icon) %></span>
+        <h3><%= o.title %></h3>
+        <p><% for (const part of o.parts) { %><% if (part.price !== undefined) { %><bdi><%= part.price %></bdi><% } else { %><%= part.text %><% } %><% } %></p>
+        <a class="link-arrow" href="/contact?service=<%= encodeURIComponent(o.service) %>#request"><%= o.cta %> <%- h.icon('arrow') %></a>
+      </article>
+      <% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">الباقات</p><h2>اختر الباقة المناسبة</h2></div>
+    <div class="package-grid">
+      <% for (const p of packages) { %>
+      <article class="package package--<%= p.accent %><% if (p.recommended) { %> package--recommended<% } %>" id="<%= p.key %>">
+        <% if (p.recommended) { %><span class="badge">موصى بها</span><% } %>
+        <h3><%= p.name %></h3>
+        <p class="package-audience"><%= p.audience %></p>
+        <%- include('../partials/price-tag', { p }) %>
+        <ul class="check-list">
+          <% for (const item of p.includes) { %><li><%- h.icon('check') %><span><%= item %></span></li><% } %>
+        </ul>
+        <a class="btn <%= p.recommended ? 'btn--primary' : 'btn--ghost' %> btn--block" href="/contact?service=<%= encodeURIComponent(p.key) %>#request">اطلب <%= p.name %></a>
+      </article>
+      <% } %>
+    </div>
+    <ul class="notes">
+      <% for (const n of notes) { %><li><%= n %></li><% } %>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--alt" id="prices">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">أسعار الخدمات</p><h2>تحتاج خدمة وحدة بس؟</h2><p>هذي أسعار البداية لكل خدمة، والسعر النهائي يعتمد على حجم مشروعك.</p></div>
+    <div class="price-lists">
+      <% for (const [tone, list] of [['tech', techServices], ['studio', studioServices]]) { %>
+      <div class="price-list price-list--<%= tone %>">
+        <p class="price-list-title" dir="ltr">four<span><%= tone %></span></p>
+        <ul>
+          <% for (const s of list) { %>
+          <li>
+            <a href="/services/<%= encodeURIComponent(s.key) %>"><%- h.icon(s.icon) %><span><%= s.title %></span></a>
+            <strong><% if (s.from) { %>من <bdi><%= s.from %></bdi><% } else { %>حسب الطلب<% } %></strong>
+          </li>
+          <% } %>
+        </ul>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="section-head"><p class="eyebrow">الدفع والاتفاق</p><h2>أسئلة عن الأسعار</h2></div>
+    <%- include('../partials/faq-list', { items: faq }) %>
+  </div>
+</section>
+
+<%- include('../partials/cta', { ctaTitle: 'محتار أي باقة تناسبك؟', ctaText: 'أخبرنا عن مشروعك وميزانيتك، ونقترح عليك الباقة الأنسب.' }) %>
+<%- include('../partials/footer') %>

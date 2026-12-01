@@ -1,0 +1,14 @@
+<article class="post-card">
+  <a class="post-media" href="/blog/<%= encodeURIComponent(post.slug) %>" tabindex="-1" aria-hidden="true">
+    <% if (post.thumb || post.cover) { %>
+    <img src="/uploads/<%= post.thumb || post.cover %>" alt="" loading="lazy" decoding="async" width="800" height="450">
+    <% } else { %>
+    <span class="project-ph"><%- h.mark('', 48) %></span>
+    <% } %>
+  </a>
+  <div class="post-body">
+    <p class="post-meta"><span class="chip chip--<%= post.category === 'studio' ? 'studio' : 'tech' %>"><%= post.category === 'tech' ? 'Four Tech' : post.category === 'studio' ? 'Four Studio' : 'عام' %></span><time datetime="<%= post.published_at %>"><%= h.formatDay(post.published_at) %></time></p>
+    <h3><a href="/blog/<%= encodeURIComponent(post.slug) %>"><%= post.title %></a></h3>
+    <% if (post.excerpt) { %><p><%= post.excerpt %></p><% } %>
+  </div>
+</article>

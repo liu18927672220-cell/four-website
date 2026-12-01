@@ -1,0 +1,43 @@
+<%- include('_top', { title: 'حسابي' }) %>
+<div class="a-head">
+  <h1>حسابي <small class="a-muted" dir="ltr"><%= admin.username %></small></h1>
+</div>
+
+<div class="a-grid-2">
+  <section class="card">
+    <h2>تغيير كلمة المرور</h2>
+    <form method="post" action="<%= base %>/account/password" class="a-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="a-field<%= errors.current ? ' a-err' : '' %>">
+        <label for="current">كلمة المرور الحالية</label>
+        <input id="current" name="current" type="password" required dir="ltr" autocomplete="current-password" maxlength="200">
+        <% if (errors.current) { %><p class="a-error"><%= errors.current %></p><% } %>
+      </div>
+      <div class="a-field<%= errors.password ? ' a-err' : '' %>">
+        <label for="password">كلمة المرور الجديدة (12 حرف على الأقل)</label>
+        <input id="password" name="password" type="password" required dir="ltr" minlength="12" autocomplete="new-password" maxlength="200">
+        <% if (errors.password) { %><p class="a-error"><%= errors.password %></p><% } %>
+      </div>
+      <div class="a-field<%= errors.confirm ? ' a-err' : '' %>">
+        <label for="confirm">تأكيد كلمة المرور الجديدة</label>
+        <input id="confirm" name="confirm" type="password" required dir="ltr" minlength="12" autocomplete="new-password" maxlength="200">
+        <% if (errors.confirm) { %><p class="a-error"><%= errors.confirm %></p><% } %>
+      </div>
+      <button class="a-btn a-btn--primary" type="submit">تغيير كلمة المرور</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>الأمان</h2>
+    <ul class="a-tips">
+      <li>استخدم كلمة مرور طويلة ومختلفة عن باقي حساباتك.</li>
+      <li>بعد 5 محاولات خاطئة، الحساب ينقفل 15 دقيقة تلقائياً.</li>
+      <li>الجلسة تنتهي تلقائياً إذا ما استخدمت اللوحة لمدة ساعتين.</li>
+    </ul>
+    <form method="post" action="<%= base %>/account/sessions" class="a-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="a-btn" type="submit"><%- h.icon('logout') %>تسجيل الخروج من كل الأجهزة الأخرى</button>
+    </form>
+  </section>
+</div>
+<%- include('_bottom') %>

@@ -1,0 +1,25 @@
+<%- include('_top', { title: 'النسخ الاحتياطي' }) %>
+<div class="a-head">
+  <h1>النسخ الاحتياطي</h1>
+</div>
+<p class="a-muted a-intro">نزّلوا نسخة كل فترة واحتفظوا بيها بمكان آمن (مثلاً Google Drive). النسخة فيها كل الطلبات ومحتوى الموقع والإعدادات.</p>
+
+<section class="card">
+  <h2>شنو موجود هسه</h2>
+  <div class="a-mini-stats">
+    <% for (const [label, n] of counts) { %>
+    <div><strong><%= n %></strong><small><%= label %></small></div>
+    <% } %>
+  </div>
+</section>
+
+<section class="card">
+  <h2>تنزيل نسخة</h2>
+  <p>ملف واحد (<span dir="ltr">.db</span>) بيه كل البيانات النصية. الصور محفوظة بمكان منفصل وما تدخل بالملف.</p>
+  <p class="a-hint">الملف بيه بيانات الزبائن وكلمات المرور المشفّرة، فلا ترسلوه لأي أحد.</p>
+  <div class="a-actions">
+    <a class="a-btn a-btn--primary" href="<%= base %>/backup/download"><%- h.icon('download') %>تنزيل النسخة الاحتياطية</a>
+    <a class="a-btn" href="<%= base %>/leads/export.csv"><%- h.icon('doc') %>الطلبات بملف Excel ‏(CSV)</a>
+  </div>
+</section>
+<%- include('_bottom') %>

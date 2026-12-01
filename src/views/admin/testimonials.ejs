@@ -1,0 +1,29 @@
+<%- include('_top', { title: 'آراء العملاء' }) %>
+<div class="a-head">
+  <h1>آراء العملاء</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/testimonials/new"><%- h.icon('plus') %>إضافة رأي</a>
+</div>
+<p class="a-muted a-intro">تظهر بالصفحة الرئيسية. أضيفوا فقط آراء حقيقية من عملاء وافقوا على نشرها.</p>
+<section class="card">
+  <% if (items.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th>العميل</th><th>الرأي</th><th>التقييم</th><th>الحالة</th><th></th></tr></thead>
+      <tbody>
+        <% for (const t of items) { %>
+        <tr>
+          <td><strong><%= t.name %></strong><% if (t.role) { %><br><small class="a-muted"><%= t.role %></small><% } %></td>
+          <td class="a-muted"><%= t.quote.length > 90 ? t.quote.slice(0, 90) + '…' : t.quote %></td>
+          <td class="a-nowrap" dir="ltr"><%= '★'.repeat(t.rating) %><span class="a-muted"><%= '☆'.repeat(5 - t.rating) %></span></td>
+          <td><span class="a-badge a-badge--<%= t.published ? 'won' : 'lost' %>"><%= t.published ? 'منشور' : 'مخفي' %></span></td>
+          <td><a class="a-btn a-btn--sm" href="<%= base %>/testimonials/<%= t.id %>">تعديل</a></td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما كو آراء بعد. أول ما تخلصون مشروع، اطلبوا من العميل رأيه وأضيفوه هنا.</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

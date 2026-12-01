@@ -1,0 +1,30 @@
+<a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<% if (settings.announcement) { %>
+<div class="announce">
+  <a class="container announce-inner" href="<%= settings.announcement_link || '/packages#offers' %>"><%- h.icon('bolt') %><span><%= settings.announcement %></span><%- h.icon('arrow') %></a>
+</div>
+<% } %>
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="logo" href="/" aria-label="Four — الصفحة الرئيسية">
+      <%- h.mark('', 34) %>
+      <span class="logo-word">FOUR</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="القائمة الرئيسية">
+      <ul>
+        <% for (const item of nav) { if (item.needsPosts && !hasPosts) continue; %>
+        <li><a href="<%= item.href %>"<% if (h.isActive(currentPath, item.href)) { %> aria-current="page"<% } %>><%= item.label %></a></li>
+        <% } %>
+      </ul>
+      <a class="btn btn--primary nav-cta-mobile" href="/contact">اطلب عرض سعر</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--primary btn--sm header-cta" href="/contact">اطلب عرض سعر</a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="فتح القائمة" data-nav-toggle>
+        <span class="nav-toggle-open"><%- h.icon('menu') %></span>
+        <span class="nav-toggle-close"><%- h.icon('close') %></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">

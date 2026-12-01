@@ -1,0 +1,38 @@
+<%
+  const extraJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: groups.flatMap((g) => g.items.map((it) => ({
+      '@type': 'Question',
+      name: it.q,
+      acceptedAnswer: { '@type': 'Answer', text: it.a },
+    }))),
+  };
+%>
+<%- include('../partials/head', { extraJsonLd }) %>
+<%- include('../partials/header') %>
+
+<section class="page-hero">
+  <div class="container narrow center">
+    <p class="eyebrow">الأسئلة الشائعة</p>
+    <h1>كل اللي تريد تعرفه قبل ما تبدأ</h1>
+    <p class="lead">ما لگيت جواب سؤالك؟ راسلنا ونجاوبك بأسرع وقت.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container narrow">
+    <nav class="filter" aria-label="أقسام الأسئلة">
+      <% groups.forEach((g, i) => { %><a href="#faq-<%= i %>"><%= g.title %></a><% }) %>
+    </nav>
+    <% groups.forEach((g, i) => { %>
+    <div class="faq-group" id="faq-<%= i %>">
+      <h2><%= g.title %></h2>
+      <%- include('../partials/faq-list', { items: g.items }) %>
+    </div>
+    <% }) %>
+  </div>
+</section>
+
+<%- include('../partials/cta', { ctaTitle: 'عندك سؤال ثاني؟', ctaText: settings.whatsapp ? 'اكتب لنا سؤالك بنموذج الطلب أو على واتساب، ونرد عليك.' : 'اكتب لنا سؤالك بنموذج الطلب، ونرد عليك بأسرع وقت.' }) %>
+<%- include('../partials/footer') %>

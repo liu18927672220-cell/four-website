@@ -1,0 +1,15 @@
+<article class="project-card project-card--<%= project.category %>">
+  <a class="project-media" href="/work/<%= encodeURIComponent(project.slug) %>" tabindex="-1" aria-hidden="true">
+    <% if (project.thumb || project.image) { %>
+    <img src="/uploads/<%= project.thumb || project.image %>" alt="" loading="lazy" decoding="async" width="800" height="600">
+    <% } else { %>
+    <span class="project-ph"><%- h.mark('', 56) %></span>
+    <% } %>
+  </a>
+  <div class="project-body">
+    <span class="chip chip--<%= project.category %>"><%= project.category === 'tech' ? 'Four Tech' : 'Four Studio' %></span>
+    <h3><a href="/work/<%= encodeURIComponent(project.slug) %>"><%= project.title %></a></h3>
+    <% if (project.client) { %><p class="project-client"><%= project.client %></p><% } %>
+    <p><%= project.summary %></p>
+  </div>
+</article>

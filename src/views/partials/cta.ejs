@@ -1,0 +1,17 @@
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <span class="cta-mark" aria-hidden="true"><%- h.mark('', 64) %></span>
+      <div class="cta-text">
+        <h2><%= typeof ctaTitle !== 'undefined' && ctaTitle ? ctaTitle : 'جاهز تبدأ؟' %></h2>
+        <p><%= typeof ctaText !== 'undefined' && ctaText ? ctaText : 'احجز استشارتك المجانية اليوم. نسمع فكرتك ونقترح عليك الحل الأنسب لميزانيتك.' %></p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn--primary btn--lg" href="/contact">اطلب عرض سعر مجاني</a>
+        <% if (settings.whatsapp) { %>
+        <a class="btn btn--wa btn--lg" href="<%= h.waLink(settings.whatsapp, 'مرحباً Four، أريد استشارة مجانية') %>" target="_blank" rel="noopener noreferrer"><%- h.icon('whatsapp') %>راسلنا واتساب</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>

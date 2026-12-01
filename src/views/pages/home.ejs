@@ -1,0 +1,225 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">أربعة شركاء · فريقين · هدف واحد</p>
+      <h1>نبني حضورك الرقمي<br>من الفكرة… <span class="hl">للإطلاق</span></h1>
+      <p class="lead">Four Tech تبني موقعك ومتجرك وتطبيقك، و Four Studio تصوّر محتواك وتروّجه للناس الصح. كل ما يحتاجه مشروعك أونلاين، بفريق واحد وتنسيق واحد.</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary btn--lg" href="/contact">اطلب عرض سعر مجاني</a>
+        <a class="btn btn--ghost btn--lg" href="#branches">تعرّف على خدماتنا</a>
+      </div>
+      <ul class="hero-points">
+        <li><%- h.icon('check') %>استشارة أولى مجانية</li>
+        <li><%- h.icon('check') %>تصميم عربي يناسب الموبايل</li>
+        <li><%- h.icon('check') %>حماية وسرعة</li>
+        <li><%- h.icon('check') %>دعم بعد الإطلاق</li>
+      </ul>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="squares">
+        <span class="sq sq--teal"></span>
+        <span class="sq sq--coral"></span>
+        <span class="sq sq--teal"></span>
+        <span class="sq sq--play"><%- h.icon('play') %></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (clients.length) { %>
+<section class="clients-strip" id="clients" aria-label="عملاؤنا">
+  <div class="container">
+    <p class="clients-title">وثقوا بنا</p>
+    <ul class="clients">
+      <% for (const c of clients) { %>
+      <li>
+        <% if (c.url) { %><a href="<%= c.url %>" target="_blank" rel="noopener noreferrer nofollow" title="<%= c.name %>"><% } %>
+        <% if (c.logo) { %><img src="/uploads/<%= c.logo %>" alt="<%= c.name %>" loading="lazy" decoding="async"><% } else { %><span><%= c.name %></span><% } %>
+        <% if (c.url) { %></a><% } %>
+      </li>
+      <% } %>
+    </ul>
+  </div>
+</section>
+<% } %>
+
+<section class="section section--alt" id="branches">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">خدماتنا</p>
+      <h2>فريقين… تحت سقف واحد</h2>
+      <p>اختر الخدمة التي تحتاجها، أو اجمع بين الاثنين في باقة واحدة.</p>
+    </div>
+    <div class="branch-grid">
+      <article class="branch branch--tech">
+        <p class="wordmark" dir="ltr">four<span>tech</span></p>
+        <h3>نبني المنصّات التي يقوم عليها مشروعك</h3>
+        <ul class="icon-list">
+          <% for (const s of techServices.slice(0, 6)) { %>
+          <li><a href="/tech#<%= s.key %>"><%- h.icon(s.icon) %><span><%= s.title %></span></a></li>
+          <% } %>
+        </ul>
+        <a class="link-arrow" href="/tech">كل خدمات Four Tech <%- h.icon('arrow') %></a>
+      </article>
+      <article class="branch branch--studio">
+        <p class="wordmark" dir="ltr">four<span>studio</span></p>
+        <h3>نخلي الناس تشوف شغلك… وتحبه</h3>
+        <ul class="icon-list">
+          <% for (const s of studioServices.slice(0, 6)) { %>
+          <li><a href="/studio#<%= s.key %>"><%- h.icon(s.icon) %><span><%= s.title %></span></a></li>
+          <% } %>
+        </ul>
+        <a class="link-arrow" href="/studio">كل خدمات Four Studio <%- h.icon('arrow') %></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">ليش Four؟</p>
+      <h2>شريك واحد يفهم التقنية والمحتوى</h2>
+    </div>
+    <div class="feature-grid">
+      <% for (const f of whyFour) { %>
+      <div class="feature">
+        <span class="feature-icon"><%- h.icon(f.icon) %></span>
+        <h3><%= f.title %></h3>
+        <p><%= f.text %></p>
+      </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<% if (stats.length) { %>
+<section class="stats-band" aria-label="أرقامنا">
+  <div class="container">
+    <ul class="stats">
+      <% for (const st of stats) { %><li><strong dir="ltr"><%= st.value %></strong><span><%= st.label %></span></li><% } %>
+    </ul>
+  </div>
+</section>
+<% } %>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow">طريقة شغلنا</p>
+      <h2>خمس خطوات واضحة من أول رسالة لحد الإطلاق</h2>
+    </div>
+    <ol class="steps">
+      <% processSteps.forEach((s, i) => { %>
+      <li class="step">
+        <span class="step-num" dir="ltr">0<%= i + 1 %></span>
+        <h3><%= s.title %></h3>
+        <p><%= s.text %></p>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">من أعمالنا</p>
+        <h2>مشاريع نفتخر بيها</h2>
+      </div>
+      <% if (featured.length) { %><a class="link-arrow" href="/work">كل الأعمال <%- h.icon('arrow') %></a><% } %>
+    </div>
+    <% if (featured.length) { %>
+    <div class="project-grid">
+      <% for (const project of featured) { %><%- include('../partials/project-card', { project }) %><% } %>
+    </div>
+    <% } else { %>
+    <div class="empty-work">
+      <%- h.mark('', 64) %>
+      <div>
+        <h3>مشاريعنا الأولى في الطريق</h3>
+        <p>نشتغل حالياً على أول مجموعة مشاريع. تريد مشروعك يكون من أوائل قصص النجاح بمعرض أعمالنا؟</p>
+      </div>
+      <a class="btn btn--primary" href="/contact">احجز استشارتك المجانية</a>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<% if (testimonials.length) { %>
+<section class="section section--alt" id="testimonials">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">آراء عملائنا</p><h2>شنو يگولون عنا</h2></div>
+    <div class="testimonial-grid">
+      <% testimonials.forEach((t, i) => { %>
+      <figure class="testimonial">
+        <p class="stars" aria-label="<%= t.rating %> من 5"><% for (let k = 1; k <= 5; k++) { %><span class="star<%= k <= t.rating ? ' star--on' : '' %>" aria-hidden="true">★</span><% } %></p>
+        <blockquote><p><%= t.quote %></p></blockquote>
+        <figcaption>
+          <% if (t.photo) { %><img src="/uploads/<%= t.photo %>" alt="" width="48" height="48" loading="lazy"><% } else { %><span class="t-avatar t-avatar--<%= i % 2 === 0 ? 'teal' : 'coral' %>" aria-hidden="true"><%= t.name.trim().charAt(0) %></span><% } %>
+          <span><strong><%= t.name %></strong><% if (t.role) { %><small><%= t.role %></small><% } %></span>
+        </figcaption>
+      </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section<%= testimonials.length ? '' : ' section--alt' %>">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div>
+        <p class="eyebrow">الباقات</p>
+        <h2>باقات متكاملة… أو على مقاسك</h2>
+      </div>
+      <a class="link-arrow" href="/packages">تفاصيل الباقات <%- h.icon('arrow') %></a>
+    </div>
+    <div class="package-grid package-grid--compact">
+      <% for (const p of packages) { %>
+      <article class="package package--<%= p.accent %><% if (p.recommended) { %> package--recommended<% } %>">
+        <% if (p.recommended) { %><span class="badge">موصى بها</span><% } %>
+        <h3><%= p.name %></h3>
+        <p class="package-audience"><%= p.audience %></p>
+        <%- include('../partials/price-tag', { p }) %>
+        <ul class="check-list check-list--compact">
+          <% for (const item of p.includes.slice(0, 4)) { %><li><%- h.icon('check') %><span><%= item %></span></li><% } %>
+        </ul>
+        <a class="btn btn--ghost btn--block" href="/contact?service=<%= encodeURIComponent(p.key) %>#request">اطلب هذه الباقة</a>
+      </article>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<% if (posts.length) { %>
+<section class="section<%= testimonials.length ? ' section--alt' : '' %>">
+  <div class="container">
+    <div class="section-head section-head--row">
+      <div><p class="eyebrow">من المدونة</p><h2>نصائح لمشروعك</h2></div>
+      <a class="link-arrow" href="/blog">كل المقالات <%- h.icon('arrow') %></a>
+    </div>
+    <div class="post-grid">
+      <% for (const post of posts) { %><%- include('../partials/post-card', { post }) %><% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="section-head">
+      <p class="eyebrow">أسئلة شائعة</p>
+      <h2>عندك سؤال؟</h2>
+    </div>
+    <%- include('../partials/faq-list', { items: faq }) %>
+    <p class="center"><a class="link-arrow" href="/faq">كل الأسئلة <%- h.icon('arrow') %></a></p>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

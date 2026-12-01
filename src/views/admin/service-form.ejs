@@ -1,0 +1,108 @@
+<%- include('_top', { title: service ? 'تعديل خدمة' : 'خدمة جديدة' }) %>
+<%
+  const e = (k) => errors[k];
+  const val = (k) => (values[k] ?? '');
+  const cls = (k) => (e(k) ? ' a-err' : '');
+%>
+<div class="a-head">
+  <h1><%= service ? service.title : 'خدمة جديدة' %></h1>
+  <div class="a-head-actions">
+    <% if (service && service.published) { %><a class="a-btn" href="/services/<%= encodeURIComponent(service.key) %>" target="_blank" rel="noopener"><%- h.icon('eye') %>صفحة الخدمة</a><% } %>
+    <% if (service) { %><a class="a-btn" href="<%= base %>/leads?service=<%= encodeURIComponent(service.key) %>"><%- h.icon('inbox') %>طلباتها (<%= leadCount %>)</a><% } %>
+    <a class="a-btn" href="<%= base %>/services">رجوع</a>
+  </div>
+</div>
+
+<% if (Object.keys(errors).length) { %><div class="a-flash a-flash--error" role="alert">راجع الحقول المؤشرة.</div><% } %>
+
+<form class="a-form" method="post" action="<%= base %>/services<%= service ? '/' + service.id : '' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <section class="card">
+    <h2>الأساسيات</h2>
+    <div class="a-grid-2">
+      <div class="a-field<%= cls('title') %>">
+        <label for="title">اسم الخدمة *</label>
+        <input id="title" name="title" type="text" required maxlength="120" value="<%= val('title') %>" placeholder="مثال: تصميم المتاجر الإلكترونية">
+        <% if (e('title')) { %><p class="a-error"><%= e('title') %></p><% } %>
+      </div>
+      <div class="a-field<%= cls('branch') %>">
+        <label for="branch">القسم *</label>
+        <select id="branch" name="branch" required>
+          <option value="">اختر…</option>
+          <option value="tech"<% if (val('branch') === 'tech') { %> selected<% } %>>Four Tech (برمجة)</option>
+          <option value="studio"<% if (val('branch') === 'studio') { %> selected<% } %>>Four Studio (تصوير وترويج)</option>
+        </select>
+        <% if (e('branch')) { %><p class="a-error"><%= e('branch') %></p><% } %>
+      </div>
+      <div class="a-field<%= cls('label') %>">
+        <label for="label">اسم مختصر <small class="a-muted">(بنموذج الطلب وقائمة الطلبات)</small></label>
+        <input id="label" name="label" type="text" maxlength="60" value="<%= val('label') %>" placeholder="مثال: متجر إلكتروني">
+        <% if (e('label')) { %><p class="a-error"><%= e('label') %></p><% } else { %><p class="a-hint">إذا تركته فارغ ينكتب اسم الخدمة.</p><% } %>
+      </div>
+      <div class="a-field<%= cls('price_from') %>">
+        <label for="price_from">السعر يبدأ من</label>
+        <input id="price_from" name="price_from" type="text" maxlength="30" value="<%= val('price_from') %>" placeholder="450$ أو 250$ شهرياً">
+        <% if (e('price_from')) { %><p class="a-error"><%= e('price_from') %></p><% } else { %><p class="a-hint">اتركه فارغ إذا السعر حسب الطلب.</p><% } %>
+      </div>
+      <div class="a-field<%= cls('key') %>">
+        <label for="key">رابط الصفحة</label>
+        <% if (service) { %>
+        <input id="key" type="text" dir="ltr" value="/services/<%= service.key %>" readonly>
+        <p class="a-hint">الرابط ثابت حتى ما تنكسر الروابط القديمة.</p>
+        <% } else { %>
+        <input id="key" name="key" type="text" maxlength="60" dir="ltr" placeholder="online-store" value="<%= val('key') %>">
+        <% if (e('key')) { %><p class="a-error"><%= e('key') %></p><% } else { %><p class="a-hint">اختياري. إذا تركته فارغ ينصنع من الاسم.</p><% } %>
+        <% } %>
+      </div>
+    </div>
+    <%- include('_icons', { icons, selected: val('icon') || 'grid' }) %>
+  </section>
+
+  <section class="card">
+    <h2>محتوى الصفحة</h2>
+    <div class="a-field<%= cls('summary') %>">
+      <label for="summary">وصف مختصر *</label>
+      <input id="summary" name="summary" type="text" required maxlength="300" value="<%= val('summary') %>">
+      <% if (e('summary')) { %><p class="a-error"><%= e('summary') %></p><% } else { %><p class="a-hint">يظهر تحت الاسم بالقائمة وبأول صفحة الخدمة.</p><% } %>
+    </div>
+    <div class="a-field<%= cls('includes') %>">
+      <label for="includes">شنو تشمل الخدمة؟ * <small class="a-muted">(كل بند بسطر)</small></label>
+      <textarea id="includes" name="includes" rows="8" maxlength="5000"><%= val('includes') %></textarea>
+      <% if (e('includes')) { %><p class="a-error"><%= e('includes') %></p><% } %>
+    </div>
+    <div class="a-grid-2">
+      <div class="a-field<%= cls('ideal_for') %>">
+        <label for="ideal_for">مناسبة لـ</label>
+        <input id="ideal_for" name="ideal_for" type="text" maxlength="300" value="<%= val('ideal_for') %>" placeholder="المطاعم، المحلات، العيادات…">
+        <% if (e('ideal_for')) { %><p class="a-error"><%= e('ideal_for') %></p><% } %>
+      </div>
+      <div class="a-field<%= cls('note') %>">
+        <label for="note">ملاحظة <small class="a-muted">(اختياري)</small></label>
+        <input id="note" name="note" type="text" maxlength="300" value="<%= val('note') %>">
+        <% if (e('note')) { %><p class="a-error"><%= e('note') %></p><% } %>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="a-grid-3">
+      <label class="a-check"><input type="checkbox" name="published"<% if (Number(val('published'))) { %> checked<% } %>> منشورة بالموقع</label>
+      <div class="a-field a-field--inline">
+        <label for="sort">الترتيب</label>
+        <input id="sort" name="sort" type="number" min="-9999" max="9999" value="<%= val('sort') || 0 %>">
+      </div>
+    </div>
+    <p class="a-hint">الرقم الأصغر يظهر أول.</p>
+    <div class="a-actions">
+      <button class="a-btn a-btn--primary" type="submit"><%= service ? 'حفظ التغييرات' : 'إضافة الخدمة' %></button>
+    </div>
+  </section>
+</form>
+
+<% if (service) { %>
+<form method="post" action="<%= base %>/services/<%= service.id %>/delete" data-confirm="متأكد تريد تحذف هذه الخدمة؟ صفحتها راح تختفي من الموقع." class="a-danger-zone">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button class="a-btn a-btn--danger" type="submit"><%- h.icon('trash') %>حذف الخدمة</button>
+</form>
+<% } %>
+<%- include('_bottom') %>

@@ -1,0 +1,38 @@
+<%- include('_top', { title: 'إنشاء أول حساب' }) %>
+<%
+  const e = (k) => errors[k];
+  const cls = (k) => (e(k) ? ' a-err' : '');
+%>
+<div class="a-login card">
+  <div class="a-login-head">
+    <%- h.mark('', 48) %>
+    <h1>أهلاً بيك بلوحة تحكم Four</h1>
+    <p>سوّي أول حساب مدير. تحتاج رمز الإعداد اللي وصلك.</p>
+  </div>
+  <% if (Object.keys(errors).length) { %><div class="a-flash a-flash--error" role="alert">راجع الحقول المؤشرة.</div><% } %>
+  <form method="post" action="<%= base %>/setup" class="a-form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <div class="a-field<%= cls('code') %>">
+      <label for="code">رمز الإعداد</label>
+      <input id="code" name="code" type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" maxlength="40" placeholder="XXXX-XXXX-XXXX-XXXX">
+      <% if (e('code')) { %><p class="a-error"><%= e('code') %></p><% } %>
+    </div>
+    <div class="a-field<%= cls('username') %>">
+      <label for="username">اسم المستخدم <small class="a-muted">(إنگليزي)</small></label>
+      <input id="username" name="username" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr" maxlength="32" value="<%= values.username || '' %>">
+      <% if (e('username')) { %><p class="a-error"><%= e('username') %></p><% } %>
+    </div>
+    <div class="a-field<%= cls('password') %>">
+      <label for="password">كلمة المرور <small class="a-muted">(12 حرف أو أكثر)</small></label>
+      <input id="password" name="password" type="password" required autocomplete="new-password" dir="ltr" maxlength="200">
+      <% if (e('password')) { %><p class="a-error"><%= e('password') %></p><% } %>
+    </div>
+    <div class="a-field<%= cls('confirm') %>">
+      <label for="confirm">أعد كتابة كلمة المرور</label>
+      <input id="confirm" name="confirm" type="password" required autocomplete="new-password" dir="ltr" maxlength="200">
+      <% if (e('confirm')) { %><p class="a-error"><%= e('confirm') %></p><% } %>
+    </div>
+    <button class="a-btn a-btn--primary a-btn--block" type="submit">إنشاء الحساب والدخول</button>
+  </form>
+</div>
+<%- include('_bottom') %>

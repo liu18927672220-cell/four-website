@@ -1,0 +1,106 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero hero--page">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">من نحن</p>
+      <h1>إحنا أربعة… وفكرة وحدة</h1>
+      <p class="lead">Four شركة عراقية يقودها أربعة شركاء، تجمع تحت سقف واحد كل ما يحتاجه المشروع ليكبر أونلاين: التقنية عبر Four Tech، والمحتوى والترويج عبر Four Studio.</p>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="squares squares--labels">
+        <span class="sq sq--teal"></span>
+        <span class="sq sq--coral"></span>
+        <span class="sq sq--teal"></span>
+        <span class="sq sq--play"><%- h.icon('play') %></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container split">
+    <div>
+      <p class="eyebrow">قصتنا</p>
+      <h2>ليش بدأنا Four؟</h2>
+    </div>
+    <div class="prose">
+      <p>صاحب المشروع اليوم يحتاج موقعاً، ومحتوى، وإعلانات، وحسابات نشطة على السوشيال ميديا. وغالباً يتعامل مع أكثر من جهة، كل واحدة تشتغل بمعزل عن الأخرى، والنتيجة شكل غير متناسق ووقت ضائع.</p>
+      <p>لهذا جمعنا التقنية والمحتوى في شركة واحدة بفريقين متخصصين: Four Tech تبني، و Four Studio تصوّر وتروّج. يشتغل الفريقان معاً على نفس الهدف، وتتابع أنت مع جهة واحدة.</p>
+      <p>نؤمن أن كل مشروع عراقي، مهما كان حجمه، يستحق حضوراً رقمياً احترافياً بسعر مناسب.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="mission-grid">
+      <div class="mission">
+        <span class="feature-icon"><%- h.icon('grow') %></span>
+        <h2>رسالتنا</h2>
+        <p>تمكين المشاريع العراقية من النمو عبر حلول تقنية ومحتوى إبداعي بجودة عالية وأسعار مناسبة.</p>
+      </div>
+      <div class="mission mission--coral">
+        <span class="feature-icon"><%- h.icon('search') %></span>
+        <h2>رؤيتنا</h2>
+        <p>أن نكون الشريك الرقمي الأول للمشاريع الصغيرة والمتوسطة في العراق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">قيمنا</p><h2>أربع قيم… مثل اسمنا</h2></div>
+    <div class="feature-grid feature-grid--4">
+      <% values.forEach((val, i) => { %>
+      <div class="feature value">
+        <span class="value-num" dir="ltr">0<%= i + 1 %></span>
+        <h3><%= val.title %></h3>
+        <p><%= val.text %></p>
+      </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<% if (team.length) { %>
+<section class="section" id="team">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">الفريق</p><h2>الشركاء</h2></div>
+    <div class="team-grid">
+      <% team.forEach((m, i) => { %>
+      <article class="member">
+        <% if (m.photo) { %>
+        <img src="/uploads/<%= m.photo %>" alt="<%= m.name %>" loading="lazy" decoding="async" width="240" height="240">
+        <% } else { %>
+        <span class="member-ph member-ph--<%= i % 2 === 0 ? 'teal' : 'coral' %>" aria-hidden="true"><%= m.name.trim().charAt(0) %></span>
+        <% } %>
+        <h3><%= m.name %></h3>
+        <p class="member-role"><%= m.role %></p>
+        <% if (m.bio) { %><p class="member-bio"><%= m.bio %></p><% } %>
+      </article>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<section class="section<%= team.length ? ' section--alt' : '' %>">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow">طريقة شغلنا</p><h2>من أول رسالة لحد الإطلاق</h2></div>
+    <ol class="steps">
+      <% processSteps.forEach((s, i) => { %>
+      <li class="step">
+        <span class="step-num" dir="ltr">0<%= i + 1 %></span>
+        <h3><%= s.title %></h3>
+        <p><%= s.text %></p>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

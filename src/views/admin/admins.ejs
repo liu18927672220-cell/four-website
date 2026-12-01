@@ -1,0 +1,51 @@
+<%- include('_top', { title: 'المستخدمون' }) %>
+<div class="a-head">
+  <h1>حسابات لوحة التحكم</h1>
+</div>
+<p class="a-muted a-intro">كل شريك يحتاج حساب خاص بيه. لا تشاركون نفس كلمة المرور.</p>
+
+<div class="a-grid-2">
+  <section class="card">
+    <h2>الحسابات الحالية</h2>
+    <div class="a-table-wrap">
+      <table class="a-table">
+        <thead><tr><th>المستخدم</th><th>آخر دخول</th><th></th></tr></thead>
+        <tbody>
+          <% for (const a of admins) { %>
+          <tr>
+            <td dir="ltr"><strong><%= a.username %></strong><% if (a.id === admin.id) { %> <small class="a-muted">(أنت)</small><% } %></td>
+            <td class="a-muted"><%= a.last_login_at ? h.formatDateTime(a.last_login_at) : '—' %></td>
+            <td>
+              <% if (a.id !== admin.id) { %>
+              <form method="post" action="<%= base %>/admins/<%= a.id %>/delete" data-confirm="متأكد تريد تحذف حساب <%= a.username %>؟">
+                <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                <button class="a-btn a-btn--sm a-btn--danger" type="submit">حذف</button>
+              </form>
+              <% } %>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>إضافة حساب</h2>
+    <form method="post" action="<%= base %>/admins" class="a-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="a-field<%= errors.username ? ' a-err' : '' %>">
+        <label for="new-username">اسم المستخدم (إنگليزي)</label>
+        <input id="new-username" name="username" type="text" required dir="ltr" maxlength="32" autocomplete="off" autocapitalize="none" value="<%= values.username || '' %>">
+        <% if (errors.username) { %><p class="a-error"><%= errors.username %></p><% } %>
+      </div>
+      <div class="a-field<%= errors.password ? ' a-err' : '' %>">
+        <label for="new-password">كلمة المرور (12 حرف على الأقل)</label>
+        <input id="new-password" name="password" type="password" required dir="ltr" minlength="12" maxlength="200" autocomplete="new-password">
+        <% if (errors.password) { %><p class="a-error"><%= errors.password %></p><% } %>
+      </div>
+      <button class="a-btn a-btn--primary" type="submit">إضافة الحساب</button>
+    </form>
+  </section>
+</div>
+<%- include('_bottom') %>

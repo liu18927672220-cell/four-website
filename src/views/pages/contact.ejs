@@ -1,0 +1,174 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+<%
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const err = (k) => errors[k] ? `<p class="field-error" id="${esc(k)}-error">${esc(errors[k])}</p>` : '';
+  const has = (k) => Boolean(errors[k]);
+  const checked = (k) => (values.services || []).includes(k);
+  const errorCount = Object.keys(errors).filter((k) => k !== '_form').length;
+  // Static (Netlify) site: Netlify Forms stores the submission, so values are the readable labels.
+  const isStatic = staticMode === 'netlify';
+  const val = (k, label) => (isStatic ? label : k);
+  const svcName = isStatic ? 'services[]' : 'services';
+  const hasDirect = settings.whatsapp || settings.phone || settings.email || settings.instagram_tech || settings.instagram_studio;
+%>
+
+<section class="page-hero page-hero--contact">
+  <div class="container narrow center">
+    <p class="eyebrow">اطلب عرض سعر</p>
+    <h1>خلّي نحچي عن مشروعك</h1>
+    <p class="lead">املأ النموذج وسنتواصل معك لتحديد استشارتك المجانية. ما يأخذ أكثر من دقيقتين.</p>
+  </div>
+</section>
+
+<section class="section section--tight" id="request">
+  <div class="container contact-grid">
+    <% if (isStatic) { %>
+    <form class="request-form card" name="quote" method="post" action="<%= thanksPath %>" accept-charset="utf-8" data-netlify="true" netlify-honeypot="website" data-request-form data-static>
+      <input type="hidden" name="subject" value="طلب جديد من موقع Four" data-remove-prefix data-subject>
+      <input type="hidden" name="ref" value="" data-ref-input>
+    <% } else { %>
+    <form class="request-form card" method="post" action="/contact#request" accept-charset="utf-8" data-request-form>
+      <input type="hidden" name="token" value="<%= token %>">
+    <% } %>
+      <div class="hp" aria-hidden="true">
+        <label for="website">اترك هذا الحقل فارغاً</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <% if (errors._form || errorCount) { %>
+      <div class="form-alert" role="alert">
+        <%- h.icon('shield') %>
+        <div>
+          <% if (errorCount) { %><strong>راجع الحقول المؤشرة باللون الأحمر.</strong><% } %>
+          <% if (errors._form) { %><p><%= errors._form %></p><% } %>
+        </div>
+      </div>
+      <% } %>
+
+      <fieldset>
+        <legend>معلوماتك</legend>
+        <div class="field-row">
+          <div class="field<%= has('name') ? ' has-error' : '' %>">
+            <label for="name">الاسم <span class="req" aria-hidden="true">*</span></label>
+            <input id="name" name="name" type="text" required maxlength="80" autocomplete="name" value="<%= values.name || '' %>"<% if (has('name')) { %> aria-invalid="true" aria-describedby="name-error"<% } %>>
+            <%- err('name') %>
+          </div>
+          <div class="field<%= has('phone') ? ' has-error' : '' %>">
+            <label for="phone">رقم الهاتف <span class="req" aria-hidden="true">*</span></label>
+            <input id="phone" name="phone" type="tel" required maxlength="20" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="07XX XXX XXXX" value="<%= values.phone || '' %>"<% if (has('phone')) { %> aria-invalid="true" aria-describedby="phone-error"<% } %>>
+            <%- err('phone') %>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field<%= has('email') ? ' has-error' : '' %>">
+            <label for="email">البريد الإلكتروني <span class="optional">(اختياري)</span></label>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" dir="ltr" value="<%= values.email || '' %>"<% if (has('email')) { %> aria-invalid="true" aria-describedby="email-error"<% } %>>
+            <%- err('email') %>
+          </div>
+          <div class="field<%= has('business') ? ' has-error' : '' %>">
+            <label for="business">اسم النشاط أو الشركة <span class="optional">(اختياري)</span></label>
+            <input id="business" name="business" type="text" maxlength="100" autocomplete="organization" value="<%= values.business || '' %>">
+            <%- err('business') %>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="<%= has('services') ? 'has-error' : '' %>"<% if (has('services')) { %> aria-describedby="services-error"<% } %>>
+        <legend>شنو تحتاج؟ <span class="req" aria-hidden="true">*</span> <span class="optional">اختر خدمة أو أكثر</span></legend>
+        <%- err('services') %>
+        <div class="option-group">
+          <p class="option-title option-title--tech" dir="ltr">four<span>tech</span></p>
+          <div class="chips">
+            <% for (const [k, label] of serviceOptions.tech) { %>
+            <label class="chip-check"><input type="checkbox" name="<%= svcName %>" value="<%= val(k, label) %>" data-service="<%= k %>"<% if (checked(k)) { %> checked<% } %>><span><%= label %></span></label>
+            <% } %>
+          </div>
+        </div>
+        <div class="option-group">
+          <p class="option-title option-title--studio" dir="ltr">four<span>studio</span></p>
+          <div class="chips">
+            <% for (const [k, label] of serviceOptions.studio) { %>
+            <label class="chip-check chip-check--coral"><input type="checkbox" name="<%= svcName %>" value="<%= val(k, label) %>" data-service="<%= k %>"<% if (checked(k)) { %> checked<% } %>><span><%= label %></span></label>
+            <% } %>
+          </div>
+        </div>
+        <div class="option-group">
+          <p class="option-title">الباقات</p>
+          <div class="chips">
+            <% for (const [k, label] of serviceOptions.packages) { %>
+            <label class="chip-check"><input type="checkbox" name="<%= svcName %>" value="<%= val(k, label) %>" data-service="<%= k %>"<% if (checked(k)) { %> checked<% } %>><span><%= label %></span></label>
+            <% } %>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>تفاصيل المشروع</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="budget">الميزانية التقريبية</label>
+            <select id="budget" name="budget">
+              <% for (const [k, label] of budgetOptions) { %><option value="<%= val(k, label) %>"<% if ((values.budget || '') === k) { %> selected<% } %>><%= label %></option><% } %>
+            </select>
+          </div>
+          <div class="field">
+            <label for="timeline">متى تحتاجه؟</label>
+            <select id="timeline" name="timeline">
+              <% for (const [k, label] of timelineOptions) { %><option value="<%= val(k, label) %>"<% if ((values.timeline || '') === k) { %> selected<% } %>><%= label %></option><% } %>
+            </select>
+          </div>
+        </div>
+        <div class="field<%= has('message') ? ' has-error' : '' %>">
+          <label for="message">احچيلنا عن مشروعك <span class="optional">(اختياري)</span></label>
+          <textarea id="message" name="message" rows="5" maxlength="2000" placeholder="مثال: عندي محل ملابس وأريد متجر إلكتروني مع إدارة حساب الإنستغرام."<% if (has('message')) { %> aria-invalid="true" aria-describedby="message-error"<% } %>><%= values.message || '' %></textarea>
+          <%- err('message') %>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>شلون نتواصل وياك؟</legend>
+        <div class="chips">
+          <% for (const [k, label] of contactMethods) { %>
+          <label class="chip-check chip-check--radio"><input type="radio" name="contact_method" value="<%= val(k, label) %>" data-method="<%= k %>"<% if ((values.contact_method || 'whatsapp') === k) { %> checked<% } %>><span><%= label %></span></label>
+          <% } %>
+        </div>
+      </fieldset>
+
+      <div class="field consent<%= has('consent') ? ' has-error' : '' %>">
+        <label class="check-line"><input type="checkbox" name="consent"<% if (isStatic) { %> value="موافق"<% } %> required<% if (values.consent) { %> checked<% } %><% if (has('consent')) { %> aria-invalid="true" aria-describedby="consent-error"<% } %>><span>أوافق على <a href="/privacy" target="_blank">سياسة الخصوصية</a> واستخدام بياناتي للتواصل معي بخصوص طلبي.</span></label>
+        <%- err('consent') %>
+      </div>
+
+      <button class="btn btn--primary btn--lg btn--block" type="submit" data-submit>أرسل الطلب</button>
+      <p class="form-foot"><%- h.icon('lock') %> بياناتك محمية، وما نشاركها ويا أي جهة.</p>
+    </form>
+
+    <aside class="contact-side">
+      <% if (hasDirect) { %>
+      <div class="card">
+        <h2>تواصل مباشر</h2>
+        <ul class="contact-list contact-list--big">
+          <% if (settings.whatsapp) { %><li><%- h.icon('whatsapp') %><div><small>واتساب</small><a href="<%= h.waLink(settings.whatsapp, 'مرحباً Four، أريد الاستفسار عن خدماتكم') %>" target="_blank" rel="noopener noreferrer" dir="ltr"><%= h.prettyPhone(settings.whatsapp) %></a></div></li><% } %>
+          <% if (settings.phone) { %><li><%- h.icon('phone') %><div><small>اتصال</small><a href="<%= h.telLink(settings.phone) %>" dir="ltr"><%= h.prettyPhone(settings.phone) %></a></div></li><% } %>
+          <% if (settings.email) { %><li><%- h.icon('mail') %><div><small>البريد</small><a href="mailto:<%= settings.email %>" dir="ltr"><%= settings.email %></a></div></li><% } %>
+          <% if (settings.instagram_tech) { %><li><%- h.icon('instagram') %><div><small>Four Tech</small><a href="<%= settings.instagram_tech %>" target="_blank" rel="noopener noreferrer">إنستغرام</a></div></li><% } %>
+          <% if (settings.instagram_studio) { %><li><%- h.icon('instagram') %><div><small>Four Studio</small><a href="<%= settings.instagram_studio %>" target="_blank" rel="noopener noreferrer">إنستغرام</a></div></li><% } %>
+          <% if (settings.address) { %><li><%- h.icon('pin') %><div><small>العنوان</small><% if (settings.maps_url) { %><a href="<%= settings.maps_url %>" target="_blank" rel="noopener noreferrer"><%= settings.address %></a><% } else { %><span><%= settings.address %></span><% } %></div></li><% } %>
+          <% if (settings.hours) { %><li><%- h.icon('clock') %><div><small>أوقات العمل</small><span><%= settings.hours %></span></div></li><% } %>
+        </ul>
+      </div>
+      <% } %>
+      <div class="card">
+        <h2>شنو يصير بعد الإرسال؟</h2>
+        <ol class="mini-steps">
+          <li><strong>نستلم طلبك فوراً</strong> ونراجعه.</li>
+          <li><strong>نتواصل وياك</strong> بالطريقة اللي تختارها لتحديد موعد الاستشارة.</li>
+          <li><strong>نرسل لك عرضاً مكتوباً</strong> بالنطاق والمدة والسعر.</li>
+        </ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

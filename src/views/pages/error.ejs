@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="section status-page">
+  <div class="container narrow center">
+    <p class="error-code" dir="ltr"><%= code %></p>
+    <h1><%= heading %></h1>
+    <p class="lead"><%= message %></p>
+    <div class="hero-actions hero-actions--center">
+      <a class="btn btn--primary btn--lg" href="/">الصفحة الرئيسية</a>
+      <a class="btn btn--ghost btn--lg" href="/contact">تواصل معنا</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

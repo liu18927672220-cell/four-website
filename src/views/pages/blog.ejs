@@ -1,0 +1,38 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-hero">
+  <div class="container narrow center">
+    <p class="eyebrow">المدونة</p>
+    <h1>نصائح عملية لمشروعك أونلاين</h1>
+    <p class="lead">مقالات عن المواقع والمتاجر والتطبيقات، والتصوير والمحتوى والإعلانات.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <nav class="filter" aria-label="أقسام المدونة">
+      <a href="/blog"<% if (!category) { %> aria-current="true"<% } %>>الكل</a>
+      <% for (const [k, label] of Object.entries(categories)) { %>
+      <a href="/blog?category=<%= k %>"<% if (category === k) { %> aria-current="true"<% } %>><%= label %></a>
+      <% } %>
+    </nav>
+    <% if (posts.length) { %>
+    <div class="post-grid">
+      <% for (const post of posts) { %><%- include('../partials/post-card', { post }) %><% } %>
+    </div>
+    <% if (pages > 1) { %>
+    <nav class="pager" aria-label="الصفحات">
+      <% if (pageNum > 1) { %><a class="btn btn--ghost btn--sm" href="/blog?<%= category ? 'category=' + category + '&' : '' %>page=<%= pageNum - 1 %>">الأحدث</a><% } %>
+      <span>صفحة <%= pageNum %> من <%= pages %></span>
+      <% if (pageNum < pages) { %><a class="btn btn--ghost btn--sm" href="/blog?<%= category ? 'category=' + category + '&' : '' %>page=<%= pageNum + 1 %>">الأقدم</a><% } %>
+    </nav>
+    <% } %>
+    <% } else { %>
+    <p class="muted">ما كو مقالات بهذا القسم بعد.</p>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>

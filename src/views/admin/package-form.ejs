@@ -1,0 +1,89 @@
+<%- include('_top', { title: item ? 'تعديل باقة' : 'باقة جديدة' }) %>
+<%
+  const e = (k) => errors[k];
+  const val = (k) => (values[k] ?? '');
+  const cls = (k) => (e(k) ? ' a-err' : '');
+%>
+<div class="a-head">
+  <h1><%= item ? item.name : 'باقة جديدة' %></h1>
+  <div class="a-head-actions">
+    <% if (item && item.published) { %><a class="a-btn" href="/packages#<%= encodeURIComponent(item.key) %>" target="_blank" rel="noopener"><%- h.icon('eye') %>شوفها بالموقع</a><% } %>
+    <% if (item) { %><a class="a-btn" href="<%= base %>/leads?service=<%= encodeURIComponent(item.key) %>"><%- h.icon('inbox') %>طلباتها (<%= leadCount %>)</a><% } %>
+    <a class="a-btn" href="<%= base %>/packages">رجوع</a>
+  </div>
+</div>
+
+<% if (Object.keys(errors).length) { %><div class="a-flash a-flash--error" role="alert">راجع الحقول المؤشرة.</div><% } %>
+
+<form class="a-form" method="post" action="<%= base %>/packages<%= item ? '/' + item.id : '' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <section class="card">
+    <div class="a-grid-2">
+      <div class="a-field<%= cls('name') %>">
+        <label for="name">اسم الباقة *</label>
+        <input id="name" name="name" type="text" required maxlength="80" value="<%= val('name') %>" placeholder="مثال: باقة النمو">
+        <% if (e('name')) { %><p class="a-error"><%= e('name') %></p><% } %>
+      </div>
+      <div class="a-field<%= cls('audience') %>">
+        <label for="audience">لمن هي؟</label>
+        <input id="audience" name="audience" type="text" maxlength="120" value="<%= val('audience') %>" placeholder="لمن يريد زبائن أكثر كل شهر">
+        <% if (e('audience')) { %><p class="a-error"><%= e('audience') %></p><% } %>
+      </div>
+      <div class="a-field<%= cls('price') %>">
+        <label for="price">السعر</label>
+        <input id="price" name="price" type="text" maxlength="30" value="<%= val('price') %>" placeholder="390$">
+        <% if (e('price')) { %><p class="a-error"><%= e('price') %></p><% } else { %><p class="a-hint">إذا تركته فارغ ينكتب «حسب احتياجك».</p><% } %>
+      </div>
+      <div class="a-field<%= cls('offer_price') %>">
+        <label for="offer_price">سعر العرض <small class="a-muted">(اختياري)</small></label>
+        <input id="offer_price" name="offer_price" type="text" maxlength="30" value="<%= val('offer_price') %>" placeholder="300$">
+        <% if (e('offer_price')) { %><p class="a-error"><%= e('offer_price') %></p><% } else { %><p class="a-hint">يظهر بدل السعر، والسعر الأصلي مشطوب جنبه.</p><% } %>
+      </div>
+      <div class="a-field<%= cls('period') %>">
+        <label for="period">نوع الدفع</label>
+        <input id="period" name="period" type="text" maxlength="40" value="<%= val('period') %>" list="periods" placeholder="شهرياً">
+        <datalist id="periods"><option value="شهرياً"><option value="دفعة واحدة"><option value="سنوياً"></datalist>
+        <% if (e('period')) { %><p class="a-error"><%= e('period') %></p><% } %>
+      </div>
+      <div class="a-field">
+        <label for="accent">اللون</label>
+        <select id="accent" name="accent">
+          <% for (const [k, label] of accents) { %><option value="<%= k %>"<% if (val('accent') === k) { %> selected<% } %>><%= label %></option><% } %>
+        </select>
+      </div>
+      <div class="a-field<%= cls('key') %>">
+        <label for="key">معرّف الباقة</label>
+        <% if (item) { %>
+        <input id="key" type="text" dir="ltr" value="<%= item.key %>" readonly>
+        <% } else { %>
+        <input id="key" name="key" type="text" maxlength="60" dir="ltr" placeholder="package-growth" value="<%= val('key') %>">
+        <% if (e('key')) { %><p class="a-error"><%= e('key') %></p><% } else { %><p class="a-hint">اختياري. ينصنع من الاسم.</p><% } %>
+        <% } %>
+      </div>
+    </div>
+    <div class="a-field<%= cls('includes') %>">
+      <label for="includes">شنو تشمل الباقة؟ * <small class="a-muted">(كل بند بسطر)</small></label>
+      <textarea id="includes" name="includes" rows="8" maxlength="5000"><%= val('includes') %></textarea>
+      <% if (e('includes')) { %><p class="a-error"><%= e('includes') %></p><% } %>
+    </div>
+    <div class="a-grid-3">
+      <label class="a-check"><input type="checkbox" name="published"<% if (Number(val('published'))) { %> checked<% } %>> منشورة بالموقع</label>
+      <label class="a-check"><input type="checkbox" name="recommended"<% if (Number(val('recommended'))) { %> checked<% } %>> موصى بها (تتميّز بالصفحة)</label>
+      <div class="a-field a-field--inline">
+        <label for="sort">الترتيب</label>
+        <input id="sort" name="sort" type="number" min="-9999" max="9999" value="<%= val('sort') || 0 %>">
+      </div>
+    </div>
+    <div class="a-actions">
+      <button class="a-btn a-btn--primary" type="submit"><%= item ? 'حفظ التغييرات' : 'إضافة الباقة' %></button>
+    </div>
+  </section>
+</form>
+
+<% if (item) { %>
+<form method="post" action="<%= base %>/packages/<%= item.id %>/delete" data-confirm="متأكد تريد تحذف هذه الباقة؟" class="a-danger-zone">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button class="a-btn a-btn--danger" type="submit"><%- h.icon('trash') %>حذف الباقة</button>
+</form>
+<% } %>
+<%- include('_bottom') %>

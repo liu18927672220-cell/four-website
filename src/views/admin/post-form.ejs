@@ -1,0 +1,62 @@
+<%- include('_top', { title: item ? 'تعديل مقال' : 'مقال جديد' }) %>
+<% const e = (k) => errors[k]; const val = (k) => (values[k] ?? ''); %>
+<div class="a-head">
+  <h1><%= item ? 'تعديل: ' + item.title : 'مقال جديد' %></h1>
+  <div class="a-head-actions">
+    <% if (item && item.published) { %><a class="a-btn" href="/blog/<%= encodeURIComponent(item.slug) %>" target="_blank" rel="noopener"><%- h.icon('eye') %>صفحة المقال</a><% } %>
+    <a class="a-btn" href="<%= base %>/posts">رجوع</a>
+  </div>
+</div>
+<% if (Object.keys(errors).length) { %><div class="a-flash a-flash--error" role="alert">راجع الحقول المؤشرة.</div><% } %>
+<form class="card a-form" method="post" action="<%= base %>/posts<%= item ? '/' + item.id : '' %>" enctype="multipart/form-data">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <div class="a-field<%= e('title') ? ' a-err' : '' %>">
+    <label for="title">عنوان المقال *</label>
+    <input id="title" name="title" type="text" required maxlength="150" value="<%= val('title') %>">
+    <% if (e('title')) { %><p class="a-error"><%= e('title') %></p><% } %>
+  </div>
+  <div class="a-grid-2">
+    <div class="a-field">
+      <label for="category">القسم</label>
+      <select id="category" name="category">
+        <option value="general"<% if (val('category') === 'general') { %> selected<% } %>>عام</option>
+        <option value="tech"<% if (val('category') === 'tech') { %> selected<% } %>>Four Tech</option>
+        <option value="studio"<% if (val('category') === 'studio') { %> selected<% } %>>Four Studio</option>
+      </select>
+    </div>
+    <div class="a-field<%= e('slug') ? ' a-err' : '' %>">
+      <label for="slug">رابط المقال <small class="a-muted">(اختياري)</small></label>
+      <input id="slug" name="slug" type="text" maxlength="80" value="<%= val('slug') %>">
+      <% if (e('slug')) { %><p class="a-error"><%= e('slug') %></p><% } else { %><p class="a-hint">إذا تركته فارغ ينصنع من العنوان.</p><% } %>
+    </div>
+  </div>
+  <div class="a-field<%= e('excerpt') ? ' a-err' : '' %>">
+    <label for="excerpt">مقدمة قصيرة <small class="a-muted">(تظهر بالقائمة وبنتائج Google — اختياري)</small></label>
+    <input id="excerpt" name="excerpt" type="text" maxlength="300" value="<%= val('excerpt') %>">
+    <% if (e('excerpt')) { %><p class="a-error"><%= e('excerpt') %></p><% } %>
+  </div>
+  <div class="a-field<%= e('body') ? ' a-err' : '' %>">
+    <label for="body">نص المقال *</label>
+    <textarea id="body" name="body" rows="18" required maxlength="30000"><%= val('body') %></textarea>
+    <% if (e('body')) { %><p class="a-error"><%= e('body') %></p><% } %>
+    <p class="a-hint">تنسيق بسيط: سطر يبدأ بـ <code>## </code> عنوان، <code>### </code> عنوان فرعي، <code>- </code> نقطة، <code>1. </code> قائمة مرقمة، <code>**نص**</code> عريض، <code>[نص](https://رابط)</code> رابط. اترك سطر فارغ بين الفقرات.</p>
+  </div>
+  <div class="a-field<%= e('cover') ? ' a-err' : '' %>">
+    <label for="cover">صورة الغلاف <small class="a-muted">(يفضّل 1600×900)</small></label>
+    <% if (item && item.cover) { %>
+    <div class="a-current-img"><img src="/uploads/<%= item.thumb || item.cover %>" alt="" width="200"><label class="a-check"><input type="checkbox" name="remove_cover"> حذف الصورة</label></div>
+    <% } %>
+    <input id="cover" name="cover" type="file" accept="image/jpeg,image/png,image/webp" data-preview>
+    <img class="a-preview" alt="" hidden>
+    <% if (e('cover')) { %><p class="a-error"><%= e('cover') %></p><% } %>
+  </div>
+  <label class="a-check"><input type="checkbox" name="published"<% if (Number(val('published'))) { %> checked<% } %>> نشر المقال بالموقع</label>
+  <div class="a-actions"><button class="a-btn a-btn--primary" type="submit"><%= item ? 'حفظ' : 'حفظ المقال' %></button></div>
+</form>
+<% if (item) { %>
+<form method="post" action="<%= base %>/posts/<%= item.id %>/delete" data-confirm="متأكد تريد تحذف هذا المقال نهائياً؟" class="a-danger-zone">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+  <button class="a-btn a-btn--danger" type="submit"><%- h.icon('trash') %>حذف المقال</button>
+</form>
+<% } %>
+<%- include('_bottom') %>

@@ -1,0 +1,36 @@
+<%- include('_top', { title: 'الباقات' }) %>
+<div class="a-head">
+  <h1>الباقات</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/packages/new"><%- h.icon('plus') %>إضافة باقة</a>
+</div>
+<p class="a-muted a-intro">الباقات تظهر بصفحة «الباقات» وبالرئيسية وبنموذج الطلب. سعر العرض يظهر جنب السعر الأصلي المشطوب.</p>
+
+<section class="card">
+  <% if (items.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th>الباقة</th><th>السعر</th><th>الحالة</th><th>الترتيب</th><th></th></tr></thead>
+      <tbody>
+        <% for (const p of items) { %>
+        <tr>
+          <td><a class="a-strong-link" href="<%= base %>/packages/<%= p.id %>"><%= p.name %></a><% if (p.recommended) { %> <span class="a-badge a-badge--new">موصى بها</span><% } %><br><small class="a-muted"><%= p.audience %></small></td>
+          <td class="a-nowrap">
+            <% if (p.offer_price) { %><bdi><strong><%= p.offer_price %></strong></bdi> <del class="a-muted"><bdi><%= p.price %></bdi></del><% } else if (p.price) { %><bdi><%= p.price %></bdi><% } else { %>حسب الاحتياج<% } %>
+            <% if (p.period) { %><br><small class="a-muted"><%= p.period %></small><% } %>
+          </td>
+          <td><span class="a-badge a-badge--<%= p.published ? 'won' : 'lost' %>"><%= p.published ? 'منشورة' : 'مخفية' %></span></td>
+          <td><%= p.sort %></td>
+          <td class="a-nowrap">
+            <a class="a-btn a-btn--sm" href="<%= base %>/packages/<%= p.id %>"><%- h.icon('edit') %>تعديل</a>
+            <% if (p.published) { %><a class="a-btn a-btn--sm" href="/packages#<%= encodeURIComponent(p.key) %>" target="_blank" rel="noopener"><%- h.icon('eye') %>عرض</a><% } %>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما كو باقات. أضف أول باقة حتى تظهر بصفحة الباقات.</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

@@ -1,0 +1,38 @@
+<%- include('_top', { title: 'العروض' }) %>
+<div class="a-head">
+  <h1>العروض</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/offers/new"><%- h.icon('plus') %>إضافة عرض</a>
+</div>
+<p class="a-muted a-intro">العروض تظهر أعلى صفحة «الباقات». لتغيير شريط العرض أعلى الموقع روح للإعدادات.</p>
+
+<section class="card">
+  <% if (items.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th></th><th>العرض</th><th>الزر يختار</th><th>الحالة</th><th>الترتيب</th><th></th></tr></thead>
+      <tbody>
+        <% for (const o of items) { %>
+        <tr>
+          <td class="a-icon-cell"><span class="a-icon-tile"><%- h.icon(o.icon) %></span></td>
+          <td><a class="a-strong-link" href="<%= base %>/offers/<%= o.id %>"><%= o.title %></a><br><small class="a-muted"><%= o.text.length > 90 ? o.text.slice(0, 90) + '…' : o.text %></small></td>
+          <td><%= o.service ? serviceLabel(o.service) : '—' %></td>
+          <td>
+            <% if (!o.published) { %><span class="a-badge a-badge--lost">مخفي</span>
+            <% } else if (!o.visible) { %><span class="a-badge a-badge--negotiating" title="الباقة المرتبطة ما بيها سعر عرض">مخفي تلقائياً</span>
+            <% } else { %><span class="a-badge a-badge--won">ظاهر</span><% } %>
+          </td>
+          <td><%= o.sort %></td>
+          <td class="a-nowrap">
+            <a class="a-btn a-btn--sm" href="<%= base %>/offers/<%= o.id %>"><%- h.icon('edit') %>تعديل</a>
+            <% if (o.visible) { %><a class="a-btn a-btn--sm" href="/packages#offers" target="_blank" rel="noopener"><%- h.icon('eye') %>عرض</a><% } %>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما كو عروض حالياً. قسم العروض ما يظهر بالموقع لحد ما تضيف عرض.</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

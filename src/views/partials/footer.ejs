@@ -1,0 +1,76 @@
+</main>
+<%
+  const contactPhone = settings.phone || settings.whatsapp;
+  const socials = [
+    ['instagram', 'إنستغرام Four Tech', settings.instagram_tech],
+    ['instagram', 'إنستغرام Four Studio', settings.instagram_studio],
+    ['tiktok', 'تيك توك', settings.tiktok],
+    ['facebook', 'فيسبوك', settings.facebook],
+    ['linkedin', 'لينكدإن', settings.linkedin],
+  ].filter((s) => s[2]);
+%>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href="/" aria-label="Four — الصفحة الرئيسية">
+        <%- h.mark('', 34) %>
+        <span class="logo-word">FOUR</span>
+      </a>
+      <p>حلول تقنية ومحتوى إبداعي للمشاريع العراقية. Four Tech تبني، و Four Studio تصوّر وتروّج.</p>
+      <% if (socials.length) { %>
+      <ul class="socials" aria-label="حساباتنا">
+        <% for (const [ic, label, url] of socials) { %>
+        <li><a href="<%= url %>" target="_blank" rel="noopener noreferrer" aria-label="<%= label %>" title="<%= label %>"><%- h.icon(ic) %></a></li>
+        <% } %>
+      </ul>
+      <% } %>
+    </div>
+
+    <nav class="footer-col" aria-label="روابط الموقع">
+      <h2 class="footer-title">الموقع</h2>
+      <ul>
+        <li><a href="/">الرئيسية</a></li>
+        <li><a href="/packages">الباقات</a></li>
+        <li><a href="/work">أعمالنا</a></li>
+        <% if (hasPosts) { %><li><a href="/blog">المدونة</a></li><% } %>
+        <li><a href="/about">من نحن</a></li>
+        <li><a href="/faq">الأسئلة الشائعة</a></li>
+        <li><a href="/contact">اطلب عرض سعر</a></li>
+      </ul>
+    </nav>
+
+    <nav class="footer-col" aria-label="الخدمات">
+      <h2 class="footer-title">الخدمات</h2>
+      <ul>
+        <% for (const s of footerServices) { %><li><a href="/services/<%= encodeURIComponent(s.key) %>"><%= s.title %></a></li>
+        <% } %>
+      </ul>
+    </nav>
+
+    <div class="footer-col">
+      <h2 class="footer-title">تواصل معنا</h2>
+      <ul class="contact-list">
+        <% if (settings.whatsapp) { %><li><%- h.icon('whatsapp') %><a href="<%= h.waLink(settings.whatsapp, 'مرحباً Four، أريد الاستفسار عن خدماتكم') %>" target="_blank" rel="noopener noreferrer" dir="ltr"><%= h.prettyPhone(settings.whatsapp) %></a></li><% } %>
+        <% if (settings.phone && settings.phone !== settings.whatsapp) { %><li><%- h.icon('phone') %><a href="<%= h.telLink(settings.phone) %>" dir="ltr"><%= h.prettyPhone(settings.phone) %></a></li><% } %>
+        <% if (settings.email) { %><li><%- h.icon('mail') %><a href="mailto:<%= settings.email %>" dir="ltr"><%= settings.email %></a></li><% } %>
+        <% if (settings.address) { %><li><%- h.icon('pin') %><% if (settings.maps_url) { %><a href="<%= settings.maps_url %>" target="_blank" rel="noopener noreferrer"><%= settings.address %></a><% } else { %><span><%= settings.address %></span><% } %></li><% } %>
+        <% if (settings.hours) { %><li><%- h.icon('clock') %><span><%= settings.hours %></span></li><% } %>
+        <% if (!contactPhone && !settings.email) { %><li><%- h.icon('doc') %><a href="/contact">نموذج طلب عرض السعر</a></li><% } %>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <%= year %> Four. جميع الحقوق محفوظة.</p>
+    <ul>
+      <li><a href="/privacy">سياسة الخصوصية</a></li>
+      <li><a href="/terms">الشروط والأحكام</a></li>
+    </ul>
+  </div>
+</footer>
+<% if (settings.whatsapp) { %>
+<a class="wa-float" href="<%= h.waLink(settings.whatsapp, 'مرحباً Four، أريد الاستفسار عن خدماتكم') %>" target="_blank" rel="noopener noreferrer" aria-label="راسلنا على واتساب">
+  <%- h.icon('whatsapp') %>
+</a>
+<% } %>
+</body>
+</html>

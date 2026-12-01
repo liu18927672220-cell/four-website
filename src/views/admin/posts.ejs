@@ -1,0 +1,33 @@
+<%- include('_top', { title: 'المدونة' }) %>
+<div class="a-head">
+  <h1>المدونة</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/posts/new"><%- h.icon('plus') %>مقال جديد</a>
+</div>
+<p class="a-muted a-intro">المقالات تجيب زيارات من Google. رابط «المدونة» يظهر بقائمة الموقع أول ما تنشرون أول مقال.</p>
+<section class="card">
+  <% if (items.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th></th><th>المقال</th><th>القسم</th><th>الحالة</th><th>تاريخ النشر</th><th></th></tr></thead>
+      <tbody>
+        <% for (const p of items) { %>
+        <tr>
+          <td class="a-thumb-cell"><% if (p.thumb || p.cover) { %><img class="a-thumb" src="/uploads/<%= p.thumb || p.cover %>" alt="" width="72" height="54"><% } else { %><span class="a-thumb a-thumb--empty"><%- h.icon('doc') %></span><% } %></td>
+          <td><strong><%= p.title %></strong><br><small class="a-muted" dir="ltr">/blog/<%= p.slug %></small></td>
+          <td><%= p.category === 'tech' ? 'Four Tech' : p.category === 'studio' ? 'Four Studio' : 'عام' %></td>
+          <td><span class="a-badge a-badge--<%= p.published ? 'won' : 'negotiating' %>"><%= p.published ? 'منشور' : 'مسودة' %></span></td>
+          <td class="a-muted a-nowrap"><%= p.published_at ? h.formatDay(p.published_at) : '—' %></td>
+          <td class="a-nowrap">
+            <a class="a-btn a-btn--sm" href="<%= base %>/posts/<%= p.id %>">تعديل</a>
+            <% if (p.published) { %><a class="a-btn a-btn--sm" href="/blog/<%= encodeURIComponent(p.slug) %>" target="_blank" rel="noopener">عرض</a><% } %>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما كو مقالات بعد. اقتراحات لأول مقال: «5 أسباب تخلي محلك يحتاج موقع»، «كيف تصوّر منتجاتك بالموبايل»، «شلون تختار ميزانية إعلانك بإنستغرام».</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

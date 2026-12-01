@@ -1,0 +1,30 @@
+<%- include('_top', { title: 'الفريق' }) %>
+<div class="a-head">
+  <h1>الفريق</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/team/new"><%- h.icon('plus') %>إضافة عضو</a>
+</div>
+<p class="a-muted a-intro">الأعضاء يظهرون بصفحة «من نحن». إذا ما أضفت أحد، القسم يختفي من الموقع.</p>
+
+<section class="card">
+  <% if (team.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th></th><th>الاسم</th><th>الدور</th><th>الترتيب</th><th></th></tr></thead>
+      <tbody>
+        <% for (const m of team) { %>
+        <tr>
+          <td class="a-thumb-cell"><% if (m.photo) { %><img class="a-avatar" src="/uploads/<%= m.photo %>" alt="" width="48" height="48"><% } else { %><span class="a-avatar a-avatar--empty"><%= m.name.trim().charAt(0) %></span><% } %></td>
+          <td><strong><%= m.name %></strong></td>
+          <td><%= m.role %></td>
+          <td><%= m.sort %></td>
+          <td><a class="a-btn a-btn--sm" href="<%= base %>/team/<%= m.id %>">تعديل</a></td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <p class="a-empty">أضف الشركاء الأربعة حتى يظهرون بصفحة «من نحن».</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

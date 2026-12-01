@@ -1,0 +1,8 @@
+<fieldset class="a-icons">
+  <legend>الأيقونة</legend>
+  <div class="a-icon-grid">
+    <% for (const name of icons) { %>
+    <label class="a-icon-opt" title="<%= name %>"><input type="radio" name="icon" value="<%= name %>"<% if (selected === name) { %> checked<% } %>><span><%- h.icon(name) %></span></label>
+    <% } %>
+  </div>
+</fieldset>

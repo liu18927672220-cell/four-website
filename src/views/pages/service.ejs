@@ -1,0 +1,82 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="hero hero--page hero--service">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <nav class="breadcrumb" aria-label="مسار الصفحة"><a href="/<%= isTech ? 'tech' : 'studio' %>"><%= isTech ? 'Four Tech' : 'Four Studio' %></a><span aria-hidden="true">/</span><span><%= service.title %></span></nav>
+      <span class="service-icon service-icon--lg<%= isTech ? '' : ' service-icon--coral' %>"><%- h.icon(service.icon) %></span>
+      <h1><%= service.title %></h1>
+      <p class="lead"><%= service.summary %></p>
+      <% if (from) { %><p class="from-price from-price--lg"><small>يبدأ من</small> <strong><bdi><%= from %></bdi></strong></p><% } %>
+      <div class="hero-actions">
+        <a class="btn <%= isTech ? 'btn--primary' : 'btn--coral' %> btn--lg" href="/contact?service=<%= encodeURIComponent(service.key) %>#request">اطلب عرض سعر</a>
+        <% if (settings.whatsapp) { %>
+        <a class="btn btn--wa btn--lg" href="<%= h.waLink(settings.whatsapp, `مرحباً Four، أريد الاستفسار عن خدمة: ${service.title}`) %>" target="_blank" rel="noopener noreferrer"><%- h.icon('whatsapp') %>اسأل على واتساب</a>
+        <% } %>
+      </div>
+    </div>
+    <aside class="card service-aside">
+      <h2>مناسب لـ</h2>
+      <p><%= service.idealFor %></p>
+      <% if (service.note) { %><p class="note"><%= service.note %></p><% } %>
+      <ul class="mini-points">
+        <li><%- h.icon('check') %>استشارة أولى مجانية</li>
+        <li><%- h.icon('check') %>عرض سعر مكتوب وواضح</li>
+        <li><%- h.icon('check') %>دعم بعد التسليم</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container split">
+    <div>
+      <p class="eyebrow<%= isTech ? '' : ' eyebrow--coral' %>">ماذا تشمل الخدمة؟</p>
+      <h2>كل التفاصيل قبل ما تبدأ</h2>
+      <p class="muted">هذا ما تحصل عليه بشكل أساسي، ونقدر نضيف أو نعدّل حسب احتياجك.</p>
+    </div>
+    <ul class="check-list check-list--big<%= isTech ? '' : ' check-list--coral' %>">
+      <% for (const item of service.includes) { %><li><%- h.icon('check') %><span><%= item %></span></li><% } %>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow<%= isTech ? '' : ' eyebrow--coral' %>">طريقة الشغل</p><h2>كيف ننفّذ <%= service.title %>؟</h2></div>
+    <ol class="steps<%= steps.length === 3 ? ' steps--3' : '' %>">
+      <% steps.forEach((s, i) => { %>
+      <li class="step<%= isTech ? '' : ' step--coral' %>">
+        <span class="step-num" dir="ltr">0<%= i + 1 %></span>
+        <h3><%= s.title %></h3>
+        <p><%= s.text %></p>
+      </li>
+      <% }) %>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head"><p class="eyebrow<%= isTech ? '' : ' eyebrow--coral' %>">خدمات مرتبطة</p><h2>ممكن تحتاج أيضاً</h2></div>
+    <div class="related-services">
+      <% for (const s of related) { %>
+      <a class="related-service<%= isTech ? '' : ' related-service--coral' %>" href="/services/<%= encodeURIComponent(s.key) %>">
+        <span class="service-icon"><%- h.icon(s.icon) %></span>
+        <span><strong><%= s.title %></strong><% if (s.from) { %><small>يبدأ من <bdi><%= s.from %></bdi></small><% } %></span>
+      </a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container narrow">
+    <div class="section-head"><p class="eyebrow<%= isTech ? '' : ' eyebrow--coral' %>">أسئلة شائعة</p><h2>عندك سؤال؟</h2></div>
+    <%- include('../partials/faq-list', { items: faq }) %>
+  </div>
+</section>
+
+<%- include('../partials/cta', { ctaTitle: `جاهز تبدأ بـ ${service.title}؟`, ctaText: 'أخبرنا عن مشروعك، ونرسل لك عرض سعر واضح بالمدة والتكلفة.' }) %>
+<%- include('../partials/footer') %>

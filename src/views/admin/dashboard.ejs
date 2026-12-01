@@ -1,0 +1,143 @@
+<%- include('_top', { title: 'الرئيسية' }) %>
+<div class="a-head">
+  <div>
+    <h1>أهلاً <span dir="ltr"><%= admin.username %></span></h1>
+    <p class="a-muted a-sub">هذي نظرة سريعة على الطلبات ومحتوى الموقع.</p>
+  </div>
+  <div class="a-head-actions">
+    <a class="a-btn a-btn--primary" href="<%= base %>/leads?status=new"><%- h.icon('inbox') %>الطلبات الجديدة<% if (stats.fresh) { %> <span class="a-count a-count--light"><%= stats.fresh %></span><% } %></a>
+    <a class="a-btn" href="/" target="_blank" rel="noopener"><%- h.icon('external') %>عرض الموقع</a>
+  </div>
+</div>
+
+<div class="a-stats a-stats--6">
+  <a class="a-stat a-stat--teal" href="<%= base %>/leads?status=new"><span><%= stats.fresh %></span><small>طلبات جديدة</small></a>
+  <a class="a-stat" href="<%= base %>/leads">
+    <span><%= stats.week %></span><small>آخر 7 أيام</small>
+    <% if (stats.trend !== 0) { %><em class="a-trend a-trend--<%= stats.trend > 0 ? 'up' : 'down' %>"><bdi><%= stats.trend > 0 ? '+' : '−' %><%= Math.abs(stats.trend) %></bdi> عن الأسبوع اللي قبله</em><% } %>
+  </a>
+  <a class="a-stat" href="<%= base %>/leads"><span><%= stats.month %></span><small>آخر 30 يوم</small></a>
+  <a class="a-stat" href="<%= base %>/leads"><span><%= stats.total %></span><small>كل الطلبات</small></a>
+  <a class="a-stat a-stat--coral" href="<%= base %>/leads?status=won"><span><%= stats.won %></span><small>تم الاتفاق</small></a>
+  <div class="a-stat"><span><%= stats.rate === null ? '—' : stats.rate + '%' %></span><small>نسبة الاتفاق من الطلبات المحسومة</small></div>
+</div>
+
+<section class="card">
+  <div class="a-card-head">
+    <h2>الطلبات آخر 30 يوم</h2>
+    <span class="a-muted"><%= chart.total %> طلب</span>
+  </div>
+  <% if (chart.total) { %>
+  <div class="a-chart" dir="ltr">
+    <svg viewBox="0 -14 <%= chart.W %> <%= chart.H + 34 %>" role="img" aria-label="عدد الطلبات لكل يوم خلال آخر 30 يوم">
+      <% for (const b of chart.bars) { %>
+      <rect class="a-bar<%= b.n ? '' : ' a-bar--zero' %>" x="<%= b.x %>" y="<%= b.y %>" width="<%= b.w %>" height="<%= b.h %>" rx="3"><title><%= b.label %>: <%= b.n %> طلب</title></rect>
+      <% if (b.n) { %><text class="a-bar-val" x="<%= (b.x + b.w / 2).toFixed(1) %>" y="<%= (b.y - 4).toFixed(1) %>" text-anchor="middle"><%= b.n %></text><% } %>
+      <% if (b.tick) { %><text class="a-bar-tick" x="<%= (b.x + b.w / 2).toFixed(1) %>" y="<%= chart.H + 16 %>" text-anchor="middle"><%= b.label %></text><% } %>
+      <% } %>
+    </svg>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما وصلت طلبات خلال آخر 30 يوم. أول ما يجي طلب يظهر هنا الرسم البياني.</p>
+  <% } %>
+</section>
+
+<div class="a-grid-2 a-grid-2--cards">
+  <section class="card">
+    <h2>حسب الحالة</h2>
+    <% if (statusTotal || statuses.some((x) => x.n)) { %>
+    <ul class="a-meter-list">
+      <% for (const st of statuses) { %>
+      <li>
+        <a href="<%= base %>/leads?status=<%= st.key %>"><span class="a-badge a-badge--<%= st.key %>"><%= st.label %></span></a>
+        <progress max="<%= Math.max(1, statusTotal) %>" value="<%= st.key === 'spam' ? 0 : st.n %>"><%= st.n %></progress>
+        <strong><%= st.n %></strong>
+      </li>
+      <% } %>
+    </ul>
+    <% } else { %>
+    <p class="a-empty">ما كو طلبات بعد.</p>
+    <% } %>
+  </section>
+
+  <section class="card">
+    <h2>أكثر الخدمات طلباً <small class="a-muted">(آخر 90 يوم)</small></h2>
+    <% if (topServices.length) { %>
+    <ul class="a-meter-list">
+      <% for (const sv of topServices) { %>
+      <li>
+        <a href="<%= base %>/leads?service=<%= encodeURIComponent(sv.key) %>"><%= sv.label %></a>
+        <progress max="<%= topServices[0].n %>" value="<%= sv.n %>"><%= sv.n %></progress>
+        <strong><%= sv.n %></strong>
+      </li>
+      <% } %>
+    </ul>
+    <% } else { %>
+    <p class="a-empty">تظهر هنا الخدمات اللي يطلبها الزبائن أكثر شي.</p>
+    <% } %>
+  </section>
+</div>
+
+<% const pending = setup.filter((x) => !x.done); %>
+<% if (pending.length) { %>
+<section class="card a-setup">
+  <div class="a-card-head">
+    <h2>قائمة تجهيز الموقع</h2>
+    <span class="a-muted"><%= setup.length - pending.length %> من <%= setup.length %></span>
+  </div>
+  <ul>
+    <% for (const x of setup) { %>
+    <li class="<%= x.done ? 'done' : '' %>">
+      <span class="a-dot"><%- x.done ? h.icon('check') : '' %></span>
+      <% if (x.href && !x.done) { %><a href="<%= x.href %>"><%= x.text %></a><% } else { %><span><%= x.text %></span><% } %>
+    </li>
+    <% } %>
+  </ul>
+</section>
+<% } %>
+
+<section class="card">
+  <div class="a-card-head">
+    <h2>محتوى الموقع</h2>
+    <span class="a-muted">اضغط على أي قسم حتى تديره</span>
+  </div>
+  <div class="a-blocks">
+    <% for (const b of blocks) { %>
+    <div class="a-block">
+      <a class="a-block-main" href="<%= base %>/<%= b.key %>">
+        <span class="a-icon-tile"><%- h.icon(b.icon) %></span>
+        <span><strong><%= b.main %></strong> <%= b.label %><small><%= b.sub %></small></span>
+      </a>
+      <a class="a-block-add" href="<%= base + b.add %>" aria-label="إضافة إلى <%= b.label %>" title="إضافة"><%- h.icon('plus') %></a>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="card">
+  <div class="a-card-head">
+    <h2>آخر الطلبات</h2>
+    <a href="<%= base %>/leads">عرض الكل</a>
+  </div>
+  <% if (recent.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th>الطلب</th><th>الاسم</th><th class="a-hide-sm">الخدمات</th><th>الحالة</th><th class="a-hide-sm">التاريخ</th></tr></thead>
+      <tbody>
+        <% for (const l of recent) { %>
+        <tr>
+          <td><a href="<%= base %>/leads/<%= l.id %>" dir="ltr"><%= l.ref %></a></td>
+          <td><a href="<%= base %>/leads/<%= l.id %>"><%= l.name %></a></td>
+          <td class="a-muted a-hide-sm"><%= l.services.split(',').filter(Boolean).map(serviceLabel).join('، ') %></td>
+          <td><span class="a-badge a-badge--<%= l.status %>"><%= statusLabel(l.status) %></span></td>
+          <td class="a-muted a-nowrap a-hide-sm"><%= h.formatDateTime(l.created_at) %></td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما وصلت طلبات لحد الآن. أول ما يملأ أحد نموذج «اطلب عرض سعر» راح يظهر هنا.</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

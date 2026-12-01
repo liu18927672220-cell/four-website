@@ -1,0 +1,54 @@
+<%- include('_top', { title: lead.ref }) %>
+<div class="a-head">
+  <h1>طلب <span dir="ltr"><%= lead.ref %></span></h1>
+  <a class="a-btn" href="<%= base %>/leads">رجوع للطلبات</a>
+</div>
+
+<div class="a-grid-2">
+  <section class="card">
+    <h2><%= lead.name %></h2>
+    <dl class="a-dl">
+      <dt>الهاتف</dt><dd dir="ltr"><%= h.prettyPhone(lead.phone) %></dd>
+      <% if (lead.email) { %><dt>الإيميل</dt><dd dir="ltr"><a href="mailto:<%= lead.email %>"><%= lead.email %></a></dd><% } %>
+      <% if (lead.business) { %><dt>النشاط</dt><dd><%= lead.business %></dd><% } %>
+      <dt>الخدمات</dt><dd><%= services.join('، ') || '—' %></dd>
+      <dt>الميزانية</dt><dd><%= budget || 'غير محددة' %></dd>
+      <dt>الوقت</dt><dd><%= timeline || 'مرن' %></dd>
+      <dt>التواصل المفضل</dt><dd><%= method %></dd>
+      <dt>تاريخ الطلب</dt><dd><%= h.formatDateTime(lead.created_at) %></dd>
+    </dl>
+    <% if (lead.message) { %>
+    <h3>الرسالة</h3>
+    <p class="a-message"><%= lead.message %></p>
+    <% } %>
+    <div class="a-actions">
+      <a class="a-btn a-btn--wa" href="<%= h.waLink(lead.phone, `مرحباً ${lead.name}، معك فريق Four بخصوص طلبك رقم ${lead.ref}`) %>" target="_blank" rel="noopener noreferrer"><%- h.icon('whatsapp') %>راسله واتساب</a>
+      <a class="a-btn" href="<%= h.telLink(lead.phone) %>"><%- h.icon('phone') %>اتصال</a>
+      <% if (lead.email) { %><a class="a-btn" href="mailto:<%= lead.email %>?subject=<%= encodeURIComponent('بخصوص طلبك ' + lead.ref) %>"><%- h.icon('mail') %>إيميل</a><% } %>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>المتابعة</h2>
+    <form method="post" action="<%= base %>/leads/<%= lead.id %>" class="a-form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="a-field">
+        <label for="status">الحالة</label>
+        <select id="status" name="status">
+          <% for (const [k, label] of statuses) { %><option value="<%= k %>"<% if (lead.status === k) { %> selected<% } %>><%= label %></option><% } %>
+        </select>
+      </div>
+      <div class="a-field">
+        <label for="notes">ملاحظات داخلية <small class="a-muted">(ما يشوفها الزبون)</small></label>
+        <textarea id="notes" name="notes" rows="8" maxlength="5000"><%= lead.notes %></textarea>
+      </div>
+      <button class="a-btn a-btn--primary" type="submit">حفظ</button>
+    </form>
+    <p class="a-muted a-small">آخر تحديث: <%= h.formatDateTime(lead.updated_at) %></p>
+    <form method="post" action="<%= base %>/leads/<%= lead.id %>/delete" data-confirm="متأكد تريد تحذف هذا الطلب نهائياً؟" class="a-danger-zone">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <button class="a-btn a-btn--danger" type="submit"><%- h.icon('trash') %>حذف الطلب</button>
+    </form>
+  </section>
+</div>
+<%- include('_bottom') %>

@@ -1,0 +1,36 @@
+<%- include('_top', { title: 'معرض الأعمال' }) %>
+<div class="a-head">
+  <h1>معرض الأعمال</h1>
+  <a class="a-btn a-btn--primary" href="<%= base %>/projects/new"><%- h.icon('plus') %>إضافة مشروع</a>
+</div>
+
+<section class="card">
+  <% if (projects.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th></th><th>المشروع</th><th>القسم</th><th>الحالة</th><th>الترتيب</th><th></th></tr></thead>
+      <tbody>
+        <% for (const p of projects) { %>
+        <tr>
+          <td class="a-thumb-cell"><% if (p.thumb || p.image) { %><img class="a-thumb" src="/uploads/<%= p.thumb || p.image %>" alt="" width="72" height="54"><% } else { %><span class="a-thumb a-thumb--empty"><%- h.icon('image') %></span><% } %></td>
+          <td><strong><%= p.title %></strong><br><small class="a-muted" dir="ltr">/work/<%= p.slug %></small></td>
+          <td><%= p.category === 'tech' ? 'Four Tech' : 'Four Studio' %></td>
+          <td>
+            <span class="a-badge a-badge--<%= p.published ? 'won' : 'lost' %>"><%= p.published ? 'منشور' : 'مخفي' %></span>
+            <% if (p.featured) { %><span class="a-badge a-badge--new">بالرئيسية</span><% } %>
+          </td>
+          <td><%= p.sort %></td>
+          <td class="a-nowrap">
+            <a class="a-btn a-btn--sm" href="<%= base %>/projects/<%= p.id %>">تعديل</a>
+            <% if (p.published) { %><a class="a-btn a-btn--sm" href="/work/<%= encodeURIComponent(p.slug) %>" target="_blank" rel="noopener">عرض</a><% } %>
+          </td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% } else { %>
+  <p class="a-empty">ما كو مشاريع بعد. أضف أول مشروع حتى يظهر بصفحة «أعمالنا» وبالرئيسية.</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

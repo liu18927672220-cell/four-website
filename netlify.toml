@@ -1,0 +1,28 @@
+# Netlify (free plan): the site and the admin panel run as one function (netlify/functions/app.mjs).
+# Data (database) and uploaded images are kept in Netlify Blobs. See README, section 11.
+
+[build]
+  command = "npm run build:app"
+  publish = "dist/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+  # Native and template-heavy packages are shipped as they are instead of being bundled.
+  external_node_modules = ["better-sqlite3", "sharp", "express", "ejs"]
+  # Templates are read at run time; CSS/JS are read to add ?v=<hash> to their links.
+  # Functions run on Linux x64 (glibc), so the native files for other systems are left out.
+  included_files = [
+    "src/views/**",
+    "public/css/**",
+    "public/js/**",
+    "!node_modules/@img/sharp-libvips-linuxmusl-*/**",
+    "!node_modules/@img/sharp-linuxmusl-*/**",
+    "!node_modules/@img/sharp-wasm32/**",
+    "!node_modules/better-sqlite3/prebuilds/darwin-*.node",
+    "!node_modules/better-sqlite3/prebuilds/win32-*.node",
+    "!node_modules/better-sqlite3/prebuilds/linuxmusl-*.node",
+    "!node_modules/better-sqlite3/prebuilds/linux-arm64.node",
+  ]

@@ -1,0 +1,67 @@
+<%- include('_top', { title: 'الطلبات' }) %>
+<%
+  const qs = (extra) => {
+    const p = new URLSearchParams();
+    if (status) p.set('status', status);
+    if (term) p.set('q', term);
+    if (service) p.set('service', service);
+    for (const [k, val] of Object.entries(extra || {})) p.set(k, val);
+    const s = p.toString();
+    return s ? `?${s}` : '';
+  };
+%>
+<div class="a-head">
+  <h1>الطلبات <small class="a-muted">(<%= total %>)</small></h1>
+  <a class="a-btn" href="<%= base %>/leads/export.csv<%= qs() %>"><%- h.icon('download') %>تصدير Excel (CSV)</a>
+</div>
+
+<form class="a-filters card" method="get" action="<%= base %>/leads">
+  <div class="a-field">
+    <label for="q">بحث</label>
+    <input id="q" name="q" type="search" value="<%= term %>" placeholder="اسم، رقم هاتف، رقم طلب…">
+  </div>
+  <div class="a-field">
+    <label for="status">الحالة</label>
+    <select id="status" name="status">
+      <option value="">الكل (بدون السبام)</option>
+      <% for (const [k, label] of statuses) { %><option value="<%= k %>"<% if (status === k) { %> selected<% } %>><%= label %></option><% } %>
+    </select>
+  </div>
+  <% if (service) { %><input type="hidden" name="service" value="<%= service %>"><% } %>
+  <button class="a-btn a-btn--primary" type="submit">تصفية</button>
+</form>
+<% if (service) { %>
+<p class="a-chip-line">الخدمة: <span class="a-chip"><%= serviceLabel(service) %> <a href="<%= base %>/leads<%= (() => { const p = new URLSearchParams(); if (status) p.set('status', status); if (term) p.set('q', term); const s = p.toString(); return s ? '?' + s : ''; })() %>" aria-label="إلغاء تصفية الخدمة"><%- h.icon('x') %></a></span></p>
+<% } %>
+
+<section class="card">
+  <% if (leads.length) { %>
+  <div class="a-table-wrap">
+    <table class="a-table">
+      <thead><tr><th>الطلب</th><th>الاسم</th><th class="a-hide-sm">الهاتف</th><th class="a-hide-sm">الخدمات</th><th>الحالة</th><th class="a-hide-sm">التاريخ</th></tr></thead>
+      <tbody>
+        <% for (const l of leads) { %>
+        <tr>
+          <td><a href="<%= base %>/leads/<%= l.id %>" dir="ltr"><%= l.ref %></a></td>
+          <td><a href="<%= base %>/leads/<%= l.id %>"><%= l.name %></a><% if (l.business) { %><br><small class="a-muted"><%= l.business %></small><% } %><span class="a-show-sm a-muted"><br><small dir="ltr"><%= h.prettyPhone(l.phone) %></small> · <small><%= h.formatDay(l.created_at) %></small></span></td>
+          <td class="a-nowrap a-hide-sm" dir="ltr"><%= h.prettyPhone(l.phone) %></td>
+          <td class="a-muted a-hide-sm"><%= l.services.split(',').filter(Boolean).map(serviceLabel).join('، ') %></td>
+          <td><span class="a-badge a-badge--<%= l.status %>"><%= statusLabel(l.status) %></span></td>
+          <td class="a-muted a-nowrap a-hide-sm"><%= h.formatDateTime(l.created_at) %></td>
+        </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+  <% if (pages > 1) { %>
+  <nav class="a-pager" aria-label="الصفحات">
+    <% if (pageNum > 1) { %><a href="<%= base %>/leads<%= qs({ page: pageNum - 1 }) %>">السابق</a><% } %>
+    <span>صفحة <%= pageNum %> من <%= pages %></span>
+    <% if (pageNum < pages) { %><a href="<%= base %>/leads<%= qs({ page: pageNum + 1 }) %>">التالي</a><% } %>
+  </nav>
+  <% } %>
+  <% } else { %>
+  <p class="a-empty">ما كو طلبات بهذي التصفية.</p>
+  <% } %>
+</section>
+<%- include('_bottom') %>

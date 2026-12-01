@@ -1,0 +1,39 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<section class="page-hero">
+  <div class="container narrow center">
+    <p class="eyebrow">أعمالنا</p>
+    <h1>مشاريع من Four Tech و Four Studio</h1>
+    <p class="lead">مواقع، متاجر، تطبيقات، تصوير، فيديو، وحملات… شوف كيف نشتغل.</p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <% if (anyProjects && !staticMode) { %>
+    <nav class="filter" aria-label="تصفية الأعمال">
+      <a href="/work"<% if (!category) { %> aria-current="true"<% } %>>الكل</a>
+      <a href="/work?category=tech"<% if (category === 'tech') { %> aria-current="true"<% } %>>Four Tech</a>
+      <a href="/work?category=studio"<% if (category === 'studio') { %> aria-current="true"<% } %>>Four Studio</a>
+    </nav>
+    <% } %>
+    <% if (projects.length) { %>
+    <div class="project-grid">
+      <% for (const project of projects) { %><%- include('../partials/project-card', { project }) %><% } %>
+    </div>
+    <% } else { %>
+    <div class="empty-work">
+      <%- h.mark('', 64) %>
+      <div>
+        <h2>مشاريعنا الأولى في الطريق</h2>
+        <p>قريباً تشوف هنا أول مجموعة من أعمالنا. تريد مشروعك يكون من بينها؟</p>
+      </div>
+      <a class="btn btn--primary" href="/contact">احجز استشارتك المجانية</a>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/cta') %>
+<%- include('../partials/footer') %>
