@@ -5,7 +5,7 @@
 export const brand = {
   name: 'Four',
   legalName: 'Four — Four Tech & Four Studio',
-  tagline: 'نبني حضورك الرقمي من الفكرة… للإطلاق',
+  tagline: 'نبني حضورك الرقمي من الفكرة للإطلاق',
   description:
     'Four شركة عراقية تجمع البرمجة والمحتوى تحت سقف واحد: Four Tech تبني المواقع والمتاجر والتطبيقات والأنظمة، و Four Studio تصوّر وتمنتج وتدير حساباتك وحملاتك الإعلانية.',
   city: 'بغداد',

@@ -170,4 +170,67 @@
       if (fallback) fallback.hidden = true;
     }
   }
+
+  // Motion: below the opening block, sections and cards slide in as they reach the screen,
+  // and the numbers in the stats band count up. Nothing is hidden without JavaScript, and
+  // nothing moves for visitors who asked their device for reduced motion.
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    var REVEAL = '.section-head, .branch, .feature, .step, .service-block, .package, .project-card, .offer, .post-card,' +
+      ' .testimonial, .member, .mission, .faq-item, .price-list, .related-service, .cta-band, .stats li, .empty-work,' +
+      ' .custom-package > *, .split > *, .clients li, .offers-head, .faq-group > h2, .card';
+    var shown = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        shown.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.1 });
+    var screenBottom = (window.innerHeight || 800) * 0.92;
+
+    document.querySelectorAll(REVEAL).forEach(function (el) {
+      if (el.closest('.hero, .page-hero')) return; // the opening block has its own animation
+      if (el.parentElement && el.parentElement.closest(REVEAL)) return; // its container already moves
+      if (el.getBoundingClientRect().top < screenBottom) return; // already on screen: leave it as it is
+      // Cards in the same row come in one after another.
+      var row = Array.prototype.filter.call(el.parentElement ? el.parentElement.children : [], function (c) {
+        return c.matches(REVEAL);
+      });
+      var place = row.indexOf(el);
+      if (place > 0) el.style.setProperty('--reveal-delay', (place % 4) * 90 + 'ms');
+      el.classList.add('reveal');
+      shown.observe(el);
+    });
+
+    // Numbers such as "+120" or "98%" count up from zero once they are on screen.
+    // Anything else (such as "24/7") stays as written.
+    var counting = [];
+    var counted = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        counted.unobserve(entry.target);
+        var job = counting.filter(function (j) { return j.el === entry.target; })[0];
+        if (!job) return;
+        var start = null;
+        var tick = function (now) {
+          if (start === null) start = now;
+          var t = Math.min(1, (now - start) / 1400);
+          var n = Math.round(job.target * (1 - Math.pow(1 - t, 3)));
+          job.el.textContent = job.before + (job.commas ? n.toLocaleString('en-US') : String(n)) + job.after;
+          if (t < 1) window.requestAnimationFrame(tick);
+        };
+        window.requestAnimationFrame(tick);
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.stats strong').forEach(function (el) {
+      if (el.getBoundingClientRect().top < screenBottom) return;
+      var text = el.textContent.trim();
+      var m = /^(\D*)(\d[\d,]*)(\D*)$/.exec(text);
+      var target = m ? parseInt(m[2].replace(/,/g, ''), 10) : 0;
+      if (!(target > 0)) return;
+      counting.push({ el: el, target: target, before: m[1], after: m[3], commas: m[2].indexOf(',') !== -1 });
+      el.textContent = m[1] + '0' + m[3];
+      counted.observe(el);
+    });
+  }
 })();

@@ -48,7 +48,7 @@
     <ol class="steps<%= steps.length === 3 ? ' steps--3' : '' %>">
       <% steps.forEach((s, i) => { %>
       <li class="step<%= isTech ? '' : ' step--coral' %>">
-        <span class="step-num" dir="ltr">0<%= i + 1 %></span>
+        <span class="step-num" dir="ltr"><%= i + 1 %></span>
         <h3><%= s.title %></h3>
         <p><%= s.text %></p>
       </li>

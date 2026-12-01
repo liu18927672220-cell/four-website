@@ -4,8 +4,8 @@
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-text">
-      <p class="eyebrow">أربعة شركاء · فريقين · هدف واحد</p>
-      <h1>نبني حضورك الرقمي<br>من الفكرة… <span class="hl">للإطلاق</span></h1>
+      <p class="eyebrow">أربعة شركاء، فريقين، وهدف واحد</p>
+      <h1>نبني حضورك الرقمي<br>من الفكرة <span class="hl">للإطلاق</span></h1>
       <p class="lead">Four Tech تبني موقعك ومتجرك وتطبيقك، و Four Studio تصوّر محتواك وتروّجه للناس الصح. كل ما يحتاجه مشروعك أونلاين، بفريق واحد وتنسيق واحد.</p>
       <div class="hero-actions">
         <a class="btn btn--primary btn--lg" href="/contact">اطلب عرض سعر مجاني</a>
@@ -50,7 +50,7 @@
   <div class="container">
     <div class="section-head">
       <p class="eyebrow">خدماتنا</p>
-      <h2>فريقين… تحت سقف واحد</h2>
+      <h2>فريقين تحت سقف واحد</h2>
       <p>اختر الخدمة التي تحتاجها، أو اجمع بين الاثنين في باقة واحدة.</p>
     </div>
     <div class="branch-grid">
@@ -66,7 +66,7 @@
       </article>
       <article class="branch branch--studio">
         <p class="wordmark" dir="ltr">four<span>studio</span></p>
-        <h3>نخلي الناس تشوف شغلك… وتحبه</h3>
+        <h3>نخلي الناس تشوف شغلك وتحبه</h3>
         <ul class="icon-list">
           <% for (const s of studioServices.slice(0, 6)) { %>
           <li><a href="/studio#<%= s.key %>"><%- h.icon(s.icon) %><span><%= s.title %></span></a></li>
@@ -115,7 +115,7 @@
     <ol class="steps">
       <% processSteps.forEach((s, i) => { %>
       <li class="step">
-        <span class="step-num" dir="ltr">0<%= i + 1 %></span>
+        <span class="step-num" dir="ltr"><%= i + 1 %></span>
         <h3><%= s.title %></h3>
         <p><%= s.text %></p>
       </li>
@@ -175,7 +175,7 @@
     <div class="section-head section-head--row">
       <div>
         <p class="eyebrow">الباقات</p>
-        <h2>باقات متكاملة… أو على مقاسك</h2>
+        <h2>باقات متكاملة، أو على مقاسك</h2>
       </div>
       <a class="link-arrow" href="/packages">تفاصيل الباقات <%- h.icon('arrow') %></a>
     </div>

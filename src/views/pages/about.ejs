@@ -5,7 +5,7 @@
   <div class="container hero-grid">
     <div class="hero-text">
       <p class="eyebrow">من نحن</p>
-      <h1>إحنا أربعة… وفكرة وحدة</h1>
+      <h1>إحنا أربعة، وفكرتنا وحدة</h1>
       <p class="lead">Four شركة عراقية يقودها أربعة شركاء، تجمع تحت سقف واحد كل ما يحتاجه المشروع ليكبر أونلاين: التقنية عبر Four Tech، والمحتوى والترويج عبر Four Studio.</p>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -52,11 +52,11 @@
 
 <section class="section section--alt">
   <div class="container">
-    <div class="section-head"><p class="eyebrow">قيمنا</p><h2>أربع قيم… مثل اسمنا</h2></div>
+    <div class="section-head"><p class="eyebrow">قيمنا</p><h2>أربع قيم، مثل اسمنا</h2></div>
     <div class="feature-grid feature-grid--4">
       <% values.forEach((val, i) => { %>
       <div class="feature value">
-        <span class="value-num" dir="ltr">0<%= i + 1 %></span>
+        <span class="value-num" dir="ltr"><%= i + 1 %></span>
         <h3><%= val.title %></h3>
         <p><%= val.text %></p>
       </div>
@@ -93,7 +93,7 @@
     <ol class="steps">
       <% processSteps.forEach((s, i) => { %>
       <li class="step">
-        <span class="step-num" dir="ltr">0<%= i + 1 %></span>
+        <span class="step-num" dir="ltr"><%= i + 1 %></span>
         <h3><%= s.title %></h3>
         <p><%= s.text %></p>
       </li>
